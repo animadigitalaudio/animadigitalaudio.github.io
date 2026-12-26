@@ -24,8 +24,8 @@ const SITE = {
       checkoutUrl: "https://www.creem.io/payment/prod_50AVJ7uVJwtvuwPqLZERGb",
       price: "$29.99",
       oldPrice: "$49.99",
-      downloadWindows: "downloads/EasyWizard-1.0.0-Windows-Setup.exe",
-      downloadMac: "downloads/EasyWizard-1.0.0-macOS.zip"
+      downloadWindows: "downloads/EasyWizard-1.0.3-Windows-Setup.exe",
+      downloadMac: "downloads/EasyWizard-1.0.3-macOS.zip"
     },
     dissolve: {
       checkoutUrl: "https://www.creem.io/payment/prod_5SiVbdrITi9Vqr2mFnhYOk",
@@ -210,9 +210,9 @@ function toast (msg) {
   var TEXT = {
     easywizard: {
       name: "Easy Wizard", colour: "var(--ew)",
-      sub: "One license unlocks Easy Wizard (Synth) and Easy Wizard (Fx) on one computer.",
+      sub: "One license unlocks Easy Wizard on one computer.",
       hwid: "In the plug-in, click the <strong>TRIAL MODE</strong> badge, then <strong>COPY</strong>. Use the Hardware ID of the computer you make music on: one license activates one computer.",
-      next: "Open Easy Wizard, click <strong>TRIAL MODE</strong> → <strong>LOAD LICENSE FILE</strong> and choose <code>license.lic</code> (usually in your Downloads folder). Both plug-ins are now unlocked."
+      next: "Open Easy Wizard, click <strong>TRIAL MODE</strong> → <strong>LOAD LICENSE FILE</strong> and choose <code>license.lic</code> (usually in your Downloads folder). It unlocks at once."
     },
     dissolve: {
       name: "ADA Dissolve", colour: "var(--dissolve)",

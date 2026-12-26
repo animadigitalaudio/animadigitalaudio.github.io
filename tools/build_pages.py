@@ -115,11 +115,11 @@ def write(name, content):
 # =====================================================================
 def home():
     stage_imgs = (
-        '<img data-key="easywizard" src="assets/ui-synth.jpg" alt="Easy Wizard (Synth) interface" width="1240" height="1000">'
+        '<img data-key="easywizard" src="assets/ui-fx.jpg" alt="Easy Wizard interface" width="1240" height="760">'
         '<img data-key="dissolve" src="assets/ui-dissolve.jpg" alt="ADA Dissolve interface" width="1100" height="720" loading="lazy">'
         '<img data-key="alloy" src="assets/ui-alloy.jpg" alt="ADA ALLOY interface" width="1600" height="800" loading="lazy">')
     tabs = [
-        ("easywizard", "Easy Wizard", "Sampler-synth and FX", "assets/ada-easy-wizard.png", "--ew"),
+        ("easywizard", "Easy Wizard", "Multi-effect", "assets/ada-easy-wizard.png", "--ew"),
         ("dissolve", "ADA Dissolve", "Vintage hardware rack", "assets/ada-dissolve.png", "--dissolve"),
         ("alloy", "ADA ALLOY", "Analog console strip", "assets/ada-alloy.png", "--alloy"),
     ]
@@ -128,7 +128,7 @@ def home():
         f'<img src="{img}" alt="" width="52" height="52"><span><b>{n}</b><small>{s}</small></span></button>'
         for k, n, s, img, v in tabs)
     panels = [
-        ("easywizard", "Easy Wizard", "Turn any sample into a moving instrument, or any track into a glitch.", "easy-wizard.html"),
+        ("easywizard", "Easy Wizard", "Eighteen modules, six slots, and a drawable LFO on every one.", "easy-wizard.html"),
         ("dissolve", "ADA Dissolve", "Valve preamp, bucket-brigade echo, spring tank and opto tremolo.", "dissolve.html"),
         ("alloy", "ADA ALLOY", "Six console modules that make a track denser and finished, not louder.", "alloy.html"),
     ]
@@ -144,10 +144,10 @@ def home():
         </div>""" for k, n, line, href in panels)
 
     rows = [
-        ("easywizard", "Easy Wizard", "assets/ada-easy-wizard.png", "--ew", "easy-wizard.html", "assets/ui-fx.jpg", 1240, 1000,
-         "A sampler-synth and a multi-effect on one engine",
-         "Load a sample and play it through fifteen rhythm, texture and space modules, or put the Fx version on any track. Three drawable LFOs move any knob, and the Chaos orb rolls a whole new sound with one click.",
-         "VST3 and AU, plus a Windows standalone", "Synth and Fx in one license"),
+        ("easywizard", "Easy Wizard", "assets/ada-easy-wizard.png", "--ew", "easy-wizard.html", "assets/ui-fx.jpg", 1240, 760,
+         "A multi-effect built from eighteen modules",
+         "Chain up to six rhythm, texture and space effects in any order. Every module has its own LFO you can draw, a step pattern or an envelope follower, and 219 presets show what it can do.",
+         "VST3 and AU", "219 presets"),
         ("dissolve", "ADA Dissolve", "assets/ada-dissolve.png", "--dissolve", "dissolve.html", "assets/ui-dissolve.jpg", 1100, 720,
          "Four pieces of vintage hardware in one rack",
          "A dual-triode preamp, a bucket-brigade delay whose repeats darken, a spring tank that crashes when you hit it, and a photocell tremolo. Six macros, 280 presets, every change glides.",
@@ -281,7 +281,7 @@ def mac_guide(name, intro, bundles_cmd, manual):
 def product_page(p):
     key, name = p["key"], p["name"]
     others = [x for x in PRODUCTS if x[0] != key]
-    other_lines = {"easywizard": "Sampler-synth and multi-effect with the Chaos orb.",
+    other_lines = {"easywizard": "Six-slot multi-effect with a drawable LFO on every module.",
                    "dissolve": "Valve, bucket-brigade echo, spring tank and opto tremolo.",
                    "alloy": "Six-module analog console strip for glue, colour and space."}
     others_html = "".join(f'<a class="other" href="{h}" style="--c: var({v})"><img src="{i}" alt="" width="56" height="56"><div><b>{n}</b><span>{other_lines[k]}</span></div></a>'
@@ -291,6 +291,9 @@ def product_page(p):
     feats = []
     for f in p["features"]:
         img, w, h, alt, title, sub, text, chips = f
+        if img and not w:
+            from PIL import Image as _I
+            w, h = _I.open(os.path.join(ROOT, img)).size
         chip_html = ("<ul class=\"chips\">" + "".join(f"<li>{c}</li>" for c in chips) + "</ul>") if chips else ""
         pic = (f'<figure class="feat__pic"><img src="{img}" alt="{E(alt)}" width="{w}" height="{h}" loading="lazy" decoding="async"></figure>') if img else ""
         feats.append(f"""
@@ -405,72 +408,69 @@ F = "assets/feat/"
 EW = dict(
     key="easywizard", name="Easy Wizard", file="easy-wizard.html", icon="assets/ada-easy-wizard.png",
     favicon="assets/favicon.png", touch="assets/apple-touch-icon.png", og="assets/covers/easy-wizard-cover-wide.jpg",
-    page_title="Easy Wizard — sampler-synth and multi-effect plug-in | Anima Digital Audio",
-    desc="Easy Wizard (Synth) and Easy Wizard (Fx): 15 rhythm, texture and space modules, three drawable LFOs and the Chaos orb. VST3 and AU for Windows and macOS. Free 60-minute trial.",
-    kind="Sampler-synth and multi-effect", title_html="Easy Wizard", badge="Synth + Fx in one license",
-    lede="Two plug-ins on one engine. The Synth plays any sample from your keyboard, the Fx processes any track, and both run fifteen modules, three drawable LFOs and the Chaos orb.",
-    shot_html=f"""<div class="shot-switch" role="tablist" aria-label="Version"><button type="button" role="tab" data-shot="synth" aria-selected="true">Synth</button><button type="button" role="tab" data-shot="fx" aria-selected="false">Fx</button></div>
-      <div class="frame"><img class="shot is-active" data-shot="synth" src="{F}ew-synth-full.jpg" alt="Easy Wizard (Synth) interface" width="2000" height="1612"><img class="shot" data-shot="fx" src="{F}ew-fx-full.jpg" alt="Easy Wizard (Fx) interface" width="2000" height="1612" loading="lazy"></div>""",
+    page_title="Easy Wizard — multi-effect plug-in for moving sound | Anima Digital Audio",
+    desc="Easy Wizard: a chain of six effects from 18 modules, each with its own drawable LFO, step sequencer and envelope follower. 219 presets. VST3 and AU for Windows and macOS. Free 60-minute trial.",
+    kind="Multi-effect for moving sound", title_html="Easy Wizard", badge="219 presets",
+    lede="Build a chain of up to six effects from eighteen modules, then make it move. Every module has its own LFO you can draw, a step pattern, or an envelope that listens to your track.",
+    shot_html=f'<div class="frame"><img src="{F}ew-full.jpg" alt="Easy Wizard interface" width="2000" height="1226"></div>',
     for_text=["Most effects sit still. Easy Wizard is made for sound that moves: chopped, pitched, smeared into space and pulled back again, in time with your track.",
-              "Everything happens inside one clean engine. Turn knobs, switch modules and jump between presets while it plays, and nothing clicks or jumps in level."],
-    uses=[("Sound design", "Turn a vocal chop or a field recording into a playable instrument."),
+              "Everything happens inside one clean engine. Turn knobs, reorder the chain and jump between presets while it plays, and nothing clicks or jumps in level."],
+    uses=[("Sound design", "Spectral smears, formant vowels and ring-modulated metal on any source."),
           ("Beats", "Stutter, reverse, half-time and a tempo-synced gate on drums and loops."),
-          ("Transitions", "Pitch dives, washes and chaos rolls on a bus or a single track."),
-          ("Performance", "Smoothed controls, so you can ride it live.")],
+          ("Transitions", "Tape stops, pitch dives and reverb throws in the last beat of a bar."),
+          ("Performance", "Smoothed controls and click-free switching, so you can ride it live.")],
     inside_title="Features", inside_lede="A tour of the interface, panel by panel.",
     features=[
-        (F + "ew-modules.jpg", 864, 795, "The FX modules panel with fifteen module buttons", "Fifteen modules in three worlds", "FX modules",
-         "Light a module to put it in the chain. Rhythm modules cut and flip the sound in time, Texture modules change its grain and colour, Space modules put it in a room. Modules fade in and out instead of switching hard.",
-         ["Rhythm: Stutter, Reverse, Pitch, Half-Time, Duck", "Texture: Granular, Comb, Freq Shift, Gate, Crush", "Space: Wow, Filter, Delay, Reverb, Dimension"]),
-        (F + "ew-advanced.jpg", 1600, 646, "Advanced mode showing the Pitch module's own knobs", "Every knob, when you want it", "Advanced mode",
-         "Simple mode keeps the screen calm. Switch to Advanced and every module opens its own panel: Pitch shifts ±12 semitones with an exact, glitch-free splice and an optional semitone snap; Gate chops from 1/4 to 1/32 in sync with your DAW, with soft edges that never click.",
-         ["Pitch ±12 semitones, Snap", "Gate 1/4 to 1/32, triplets", "Depth and length per module"]),
-        (F + "ew-chaos.jpg", 528, 795, "The Wizard Chaos orb", "Roll a new sound", "Wizard Chaos",
-         "Click the orb and Easy Wizard rolls a fresh combination of modules and settings. The core flares, lightning runs through the glass and the sound changes at once. CHAOS sets how wild the roll is, INTERPLAY how strongly the modules work together. Like the result? SAVE AS keeps it as your own preset.",
-         ["One-click randomiser", "CHAOS and INTERPLAY", "Save the roll as a preset"]),
-        (F + "ew-lfo.jpg", 1206, 333, "The LFO panel with a drawn triangle shape", "Draw the movement", "Three LFOs",
-         "Three independent LFOs, each with its own colour. Pick one of fifteen shapes or draw your own point by point and bend the curves between them. Sync to the host tempo or run free, then drag the DRAG chip onto any knob: the knob lights up in that LFO's colour.",
-         ["15 shapes plus custom points", "Tempo sync or free rate", "Drag onto any knob to modulate"]),
-        (F + "ew-macros.jpg", 1005, 795, "Three macro knobs", "Three hands on the whole patch", "Macros and envelope follower",
-         "Each macro moves the target you choose with its own depth, so one gesture can open a filter while it pushes the reverb. The envelope follower turns the loudness of your track into movement.",
-         ["3 macros with target and depth", "Envelope follower", "LFOs can modulate macros"]),
-        (F + "ew-source.jpg", 1206, 333, "The SOURCE panel with a waveform and START and END markers", "Your sample, on a wave you can grab", "Synth: Source",
-         "Load any sample and play it from MIDI. Drag START and END straight on the waveform, listen to files right in the browser before you load them, and replace the sample with a double-click. In the Fx version the panel shows your track live, with a sidechain input for Duck.",
-         ["Drag START / END on the wave", "5-second preview in the file browser", "Live track view in Fx"]),
-        (F + "ew-sampler.jpg", 1600, 428, "Sampler and output knobs above the keyboard", "Play it like an instrument", "Synth: Sampler and output",
-         "Tune, attack, release, start, end and level shape how each note plays. The keyboard shows the notes as they sound, and the output stage keeps the level steady.",
-         ["Tune, Attack, Release", "Start, End, Level", "On-screen keyboard"]),
-        ("", 0, 0, "", "Never quieter than bypass", "Clean engine",
-         "Every control is smoothed in the audio engine. Auto gain matches the perceived loudness of the processed sound to the dry signal, and a transparent look-ahead limiter catches the peaks at −0.3 dBFS. The result: switching a preset changes the sound, not the volume.",
-         ["Click-free knobs, modules and presets", "Loudness-matched auto gain", "Look-ahead limiter at −0.3 dBFS"]),
+        (F + "ew-chain.jpg", 0, 0, "The chain bar with six slots and step patterns under the names", "Six slots, in any order", "The chain",
+         "The sound runs through the slots from left to right. Drag a slot onto another to swap them, drop a module from the grid into any slot, or hover a slot and click the cross to remove it. Every module can sit in the chain twice, as A and B. Changing the order fades through the dry signal for a few milliseconds, so it never clicks.",
+         ["Drag to swap, right-click for the slot menu", "Every module twice: A and B", "Click-free re-ordering"]),
+        (F + "ew-stepseq.jpg", 0, 0, "The chain bar with 16-step patterns drawn under the slot names", "A step sequencer in every slot", "Slot patterns",
+         "Under each slot name sits a 16-step pattern. Click or drag to paint steps: the module is heard on the lit steps and the dry sound passes on the others. Run it Stepped for hard gating or Continuous for a gentle swap, at 1/4, 1/8, 1/16 or 1/32 from your DAW's tempo, with a crossfade of 2 to 15 ms.",
+         ["16 steps per slot", "Stepped or Continuous", "Rotate, randomise, invert from the menu"]),
+        (F + "ew-modules.jpg", 0, 0, "The FX modules panel with eighteen module buttons", "Eighteen modules in three worlds", "FX modules",
+         "Click a module to put it in the next free slot, right-click to remove it. Rhythm modules cut and flip the sound in time, Texture modules change its grain and colour, Space modules put it in a room.",
+         ["Rhythm: Stutter, Reverse, Pitch, Half-Time, Duck, Gate", "Texture: Granular, Comb, Freq Shift, Crush, FM / Ring, Spectral, Formant", "Space: Wow, Filter, Delay, Reverb, Dimension"]),
+        (F + "ew-lfo.jpg", 0, 0, "The LFO panel with a drawn curve above the audio of the track", "Draw the movement", "An LFO per module",
+         "Each module has its own LFO. Draw the curve point by point, bend the segments, and aim it at the module's volume or any of its knobs. Sync it to the host tempo from four bars down to 1/32, including dotted and triplets, or run it free. Behind the curve you see the incoming audio at the exact phase where it plays, so you can place a gate or a sweep on the hit.",
+         ["Up to 64 points, bendable segments", "Tempo sync or 0.05 to 40 Hz", "Your audio drawn under the curve"]),
+        (F + "ew-steps.jpg", 0, 0, "The LFO panel in Steps mode with a bar pattern", "Curve, Steps or Envelope", "Modulation modes",
+         "Steps turns the LFO into a pattern of 8, 16 or 32 bars: drag across them to paint. Envelope listens to the sound entering the module and follows it, so the effect opens on a hit and closes between them, or ducks the sound the other way. Retrigger restarts the curve on every transient it hears.",
+         ["Steps: 8, 16 or 32 bars", "Envelope follower with attack, release, sensitivity", "Retrigger on transients"]),
+        (F + "ew-cards.jpg", 0, 0, "Six module panels side by side with all their knobs", "Every knob, side by side", "Module panels",
+         "The whole chain is open at once: one panel per slot with every control of its module, including the rare ones. Reverb has Room, Plate, Cosmic and Industrial modes with shimmer; Filter has 12 and 24 dB slopes and an Acid character; Comb can ring at the notes you play. Right-click any knob for MIDI learn, host automation and quick values.",
+         ["MIDI learn on any knob", "Host automation menu", "Lock a slot against the dice"]),
+        (F + "ew-browser.jpg", 0, 0, "The preset browser with the Rhythmic category open", "219 sounds, sorted by what they do", "Preset browser",
+         "A drawer slides down over the plug-in. Browse thirteen categories, search by name or by module, heart your favourites and save your own. The Rhythmic category is built for the last beat of a bar: drawn gates, tape stops, half-speed bars, beat repeats, reverse turnarounds and rolls. The small orb next to the name loads a random factory sound.",
+         ["13 categories, search, favourites", "User presets with rename and overwrite", "Click to audition, double-click to load and close"]),
+        (F + "ew-master.jpg", 0, 0, "The master section with input, dry/wet, output, clipper and air", "A master section that keeps it honest", "Master",
+         "Input and output gain with meters, a dry/wet mix, an optional soft or hard clipper with drive, and an AIR control that adds a touch of high-end harmonics. Auto gain matches the loudness of the processed sound to your dry track, so switching a preset changes the sound, not the volume.",
+         ["Soft or hard clipper", "Loudness-matched auto gain", "Look-ahead limiter at −0.3 dBFS"]),
     ],
-    specs=[("Formats", "VST3 on Windows and macOS, Audio Unit on macOS, standalone app on Windows (Synth)"),
-           ("Plug-ins", "Easy Wizard (Synth), instrument; Easy Wizard (Fx), effect with sidechain input"),
+    specs=[("Formats", "VST3 on Windows and macOS, Audio Unit on macOS"),
+           ("Type", "Effect with a sidechain input (used by Duck and the envelope LFO)"),
            ("Windows", "Windows 10 or 11, 64-bit"),
            ("macOS", "macOS 10.13 or newer, Universal Binary for Apple Silicon and Intel"),
            ("Hosts", "Any 64-bit host that loads VST3 or Audio Units"),
-           ("Graphics", "GPU-drawn Chaos orb with an automatic fallback for older graphics"),
+           ("Graphics", "GPU-drawn orb with an automatic fallback for older graphics"),
            ("Activation", "License file bound to one computer, works offline"),
            ("Trial", "Full version, 60 minutes of play")],
-    trial_text="The trial is the full plug-in, Synth and Fx, with every module and preset. Only the time sound runs through it counts. When the hour is used up, the output fades to silence until you activate.",
-    dl_win="Installer · VST3 and standalone · 64-bit", dl_mac="VST3 and AU · Apple Silicon and Intel",
-    price_title="One license, both plug-ins",
-    included=["Easy Wizard (Synth) and Easy Wizard (Fx)", "VST3 and AU, plus a Windows standalone app", "Native on Apple Silicon and Intel Macs",
+    trial_text="The trial is the full plug-in, with every module and preset. Only the time sound runs through it counts. When the hour is used up, the output fades to silence until you activate.",
+    dl_win="Installer · VST3 · 64-bit", dl_mac="VST3 and AU · Apple Silicon and Intel",
+    price_title="One license, one computer",
+    included=["Easy Wizard, VST3 and AU", "All 18 modules and 219 factory presets", "Native on Apple Silicon and Intel Macs",
               "Offline activation, no account or iLok", "One license activates one computer"],
     act_lede="Easy Wizard activates with a small license file. It takes a minute, and the plug-in then works without internet.",
     steps=[("Buy", "Check out through Creem. The license key is shown right after payment and sent by e-mail."),
            ("Copy your Hardware ID", "In the plug-in, click the TRIAL MODE badge and press COPY next to the Hardware ID."),
            ("Get the license file", 'Open the <a href="activate.html">activation page</a>, paste the key and the Hardware ID. license.lic downloads at once.'),
-           ("Load it", "Click LOAD LICENSE FILE and choose license.lic. Synth and Fx are both unlocked on this computer.")],
+           ("Load it", "Click LOAD LICENSE FILE and choose license.lic. Easy Wizard is unlocked on this computer.")],
 )
 EW["mac"] = mac_guide("Easy Wizard",
                       "Easy Wizard is distributed outside the Mac App Store, so macOS quarantines the download and may say the plug-in “is damaged” or “can't be verified”. The files are fine: the install script removes the quarantine flag.",
-                      'sudo xattr -rd com.apple.quarantine "/Library/Audio/Plug-Ins/VST3/Easy Wizard (Synth).vst3"\n'
-                      'sudo xattr -rd com.apple.quarantine "/Library/Audio/Plug-Ins/VST3/Easy Wizard (Fx).vst3"\n'
-                      'sudo xattr -rd com.apple.quarantine "/Library/Audio/Plug-Ins/Components/Easy Wizard (Synth).component"\n'
-                      'sudo xattr -rd com.apple.quarantine "/Library/Audio/Plug-Ins/Components/Easy Wizard (Fx).component"\n'
+                      'sudo xattr -rd com.apple.quarantine "/Library/Audio/Plug-Ins/VST3/Easy Wizard.vst3"\n'
+                      'sudo xattr -rd com.apple.quarantine "/Library/Audio/Plug-Ins/Components/Easy Wizard.component"\n'
                       'killall -9 AudioComponentRegistrar',
-                      "Installing by hand instead? Copy the .vst3 files to <code>/Library/Audio/Plug-Ins/VST3/</code> and the .component files to <code>/Library/Audio/Plug-Ins/Components/</code>, then run the command below in Terminal.")
+                      "Installing by hand instead? Copy the .vst3 file to <code>/Library/Audio/Plug-Ins/VST3/</code> and the .component file to <code>/Library/Audio/Plug-Ins/Components/</code>, then run the command below in Terminal.")
 
 DISSOLVE = dict(
     key="dissolve", name="ADA Dissolve", file="dissolve.html", icon="assets/ada-dissolve.png",
@@ -609,7 +609,7 @@ def activate():
 <main id="main" class="doc">
   <div class="wrap doc__in">
     <h1>Activate <span data-act-product>Easy Wizard</span></h1>
-    <p class="lede" data-act-sub>One license unlocks Easy Wizard (Synth) and Easy Wizard (Fx) on one computer.</p>
+    <p class="lede" data-act-sub>One license unlocks Easy Wizard on one computer.</p>
     <form class="act" id="act" novalidate>
       <fieldset><legend>Plug-in</legend>{picks}</fieldset>
       <label class="field">License key
@@ -660,10 +660,10 @@ MAIL = '<a data-email href="mailto:support@animadigitalaudio.com">support@animad
 CREEM = '<a href="https://www.creem.io" rel="noopener">creem.io</a>'
 
 TERMS = [
-    ("1. Who we are", [f'Easy Wizard (Synth), Easy Wizard (Fx), ADA Dissolve and ADA ALLOY (each “the Software”) are audio plug-ins made and sold under the brand Anima Digital Audio by <span data-legal-name>Anima Digital Audio</span> (“we”, “us”). You can reach us at {MAIL}.']),
+    ("1. Who we are", [f'Easy Wizard, ADA Dissolve and ADA ALLOY (each “the Software”) are audio plug-ins made and sold under the brand Anima Digital Audio by <span data-legal-name>Anima Digital Audio</span> (“we”, “us”). You can reach us at {MAIL}.']),
     ("2. Ordering through Creem", [f"Our order process is conducted by our online reseller Creem ({CREEM}). Creem is the Merchant of Record for all our orders: payments, invoices, sales tax / VAT and refunds are processed by Creem under its terms for buyers, which you accept at checkout. For questions about the Software, activation and support, contact us directly."]),
     ("3. Free trial", ["The Software can be used free of charge with all features for 60 minutes of playing time. Only the time during which audio actually runs through the Software is counted. When the trial time is used up, Easy Wizard stops producing sound, and ADA Dissolve and ADA ALLOY pass the audio through unprocessed (bypass), until the Software is activated with a license."]),
-    ("4. License", ["When you buy the Software you receive a personal, non-exclusive, non-transferable license to install and use it. <strong>One license activates the Software on one computer</strong>: the license file is made for the computer whose Hardware ID is used for the activation. An Easy Wizard license unlocks both Easy Wizard (Synth) and Easy Wizard (Fx) on that computer; an ADA Dissolve license unlocks ADA Dissolve; an ADA ALLOY license unlocks ADA ALLOY. If you replace your computer, write to us and we will move your license to the new one.",
+    ("4. License", ["When you buy the Software you receive a personal, non-exclusive, non-transferable license to install and use it. <strong>One license activates the Software on one computer</strong>: the license file is made for the computer whose Hardware ID is used for the activation. An Easy Wizard license unlocks Easy Wizard on that computer; an ADA Dissolve license unlocks ADA Dissolve; an ADA ALLOY license unlocks ADA ALLOY. If you replace your computer, write to us and we will move your license to the new one.",
                     "You may use the Software to create music and sound for any purpose, including commercial releases. Audio you create with the Software belongs to you and is royalty-free.",
                     "You may not: copy, share, sell, rent or publish the Software or your license file; give your license to anyone else; remove or bypass the license check; or decompile, reverse-engineer or modify the Software, except where the law expressly allows it.",
                     "The Software remains the property of Anima Digital Audio. We may end your license if you break these terms."]),
