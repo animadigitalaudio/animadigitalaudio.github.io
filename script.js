@@ -50,7 +50,7 @@ const SITE = {
       downloadMac: "downloads/ADA-CHIMERA-0.2.0-macOS.zip"
     },
     resonance: {
-      checkoutUrl: "",
+      checkoutUrl: "https://www.creem.io/payment/prod_3UH3IG7DcD6Kl4y9c513Hv",
       price: "$24.99",
       oldPrice: "",
       downloadWindows: "downloads/Resonance-Hunter-1.0.0-Windows-Setup.exe",
