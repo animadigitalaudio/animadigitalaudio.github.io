@@ -1,7 +1,7 @@
 /* =====================================================================
    Anima Digital Audio — site behaviour
    EDIT THE SETTINGS BELOW: prices, checkout links and downloads live here only.
-   Pages: index.html (studio + line-up), easy-wizard.html, dissolve.html, alloy.html, muse.html (free),
+   Pages: index.html (studio + line-up), easy-wizard.html, dissolve.html, alloy.html, chimera.html, muse.html (free),
    activate.html, terms / privacy / refund.html
    ===================================================================== */
 
@@ -40,6 +40,13 @@ const SITE = {
       oldPrice: "",
       downloadWindows: "downloads/ADA-ALLOY-1.0.0-Windows-Setup.exe",
       downloadMac: "downloads/ADA-ALLOY-1.0.0-macOS.zip"
+    },
+    chimera: {
+      checkoutUrl: "https://www.creem.io/payment/prod_49bbYaBSxFRXT7tssLcG1K",
+      price: "$24.99",
+      oldPrice: "",
+      downloadWindows: "downloads/ADA-CHIMERA-0.2.0-Windows-VST3.zip",
+      downloadMac: "downloads/ADA-CHIMERA-0.2.0-macOS.zip"
     },
     // FREE: the download is Creem's free checkout (asks only for an e-mail, then shows the files).
     // No files in downloads/ on purpose: nobody gets muse without leaving an e-mail.
@@ -136,7 +143,7 @@ document.documentElement.classList.remove("no-js");
 (function lineup () {
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".plate-tab"));
   if (!tabs.length) return;
-  var colours = { easywizard: "var(--ew)", dissolve: "var(--dissolve)", alloy: "var(--alloy)", muse: "var(--muse)" };
+  var colours = { easywizard: "var(--ew)", dissolve: "var(--dissolve)", alloy: "var(--alloy)", chimera: "var(--chimera)", muse: "var(--muse)" };
   function select (tab, focus) {
     var key = tab.getAttribute("data-key");
     tabs.forEach(function (t) {
@@ -234,6 +241,12 @@ function toast (msg) {
       sub: "One license unlocks ADA ALLOY on one computer. If that computer is online, you can also activate inside the plug-in: TRIAL → name and key → ACTIVATE.",
       hwid: "In the plug-in, click <strong>TRIAL</strong> at the top, then <strong>COPY</strong> next to the Hardware ID. Use the Hardware ID of the computer you make music on: one license activates one computer.",
       next: "Open ADA ALLOY, click <strong>TRIAL</strong> → <strong>LOAD LICENSE FILE...</strong> and choose <code>license.lic</code> (usually in your Downloads folder). It unlocks at once."
+    },
+    chimera: {
+      name: "ADA CHIMERA", colour: "var(--chimera)",
+      sub: "One license unlocks ADA CHIMERA on one computer. If that computer is online, you can also activate inside the plug-in: TRIAL → name and key → ACTIVATE.",
+      hwid: "In the plug-in, click <strong>TRIAL</strong> at the top, then <strong>COPY</strong> next to the Hardware ID. Use the Hardware ID of the computer you make music on: one license activates one computer.",
+      next: "Open ADA CHIMERA, click <strong>TRIAL</strong> → <strong>LOAD LICENSE FILE...</strong> and choose <code>license.lic</code> (usually in your Downloads folder). It unlocks at once."
     }
   };
   function product () { var r = form.querySelector("input[name=product]:checked"); return r ? r.value : "easywizard"; }
@@ -245,7 +258,7 @@ function toast (msg) {
     });
     document.body.style.setProperty("--accent", t.colour);
   }
-  ["dissolve", "alloy", "easywizard"].forEach(function (k) {
+  ["dissolve", "alloy", "chimera", "easywizard"].forEach(function (k) {
     if (q.get("product") === k) form.querySelector("input[value=" + k + "]").checked = true;
   });
   form.querySelectorAll("input[name=product]").forEach(function (r) { r.addEventListener("change", showProduct); });

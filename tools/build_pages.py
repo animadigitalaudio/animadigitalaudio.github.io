@@ -12,6 +12,7 @@ PRODUCTS = [
     ("easywizard", "Easy Wizard", "easy-wizard.html", "assets/ada-easy-wizard.png", "--ew"),
     ("dissolve", "ADA Dissolve", "dissolve.html", "assets/ada-dissolve.png", "--dissolve"),
     ("alloy", "ADA ALLOY", "alloy.html", "assets/ada-alloy.png", "--alloy"),
+    ("chimera", "ADA CHIMERA", "chimera.html", "assets/ada-chimera.png", "--chimera"),
 ]
 
 # free plug-ins: in the menu and footer, never on the activation page
@@ -124,11 +125,13 @@ def home():
         '<img data-key="easywizard" src="assets/ui-fx.jpg" alt="Easy Wizard interface" width="1240" height="760">'
         '<img data-key="dissolve" src="assets/ui-dissolve.jpg" alt="ADA Dissolve interface" width="1100" height="720" loading="lazy">'
         '<img data-key="alloy" src="assets/ui-alloy.jpg" alt="ADA ALLOY interface" width="1600" height="800" loading="lazy">'
+        '<img data-key="chimera" src="assets/ui-chimera.jpg" alt="ADA CHIMERA interface" width="2000" height="1000" loading="lazy">'
         '<img data-key="muse" src="assets/ui-muse.jpg" alt="muse interface" width="1232" height="766" loading="lazy">')
     tabs = [
         ("easywizard", "Easy Wizard", "Multi-effect", "assets/ada-easy-wizard.png", "--ew"),
         ("dissolve", "ADA Dissolve", "Vintage hardware rack", "assets/ada-dissolve.png", "--dissolve"),
         ("alloy", "ADA ALLOY", "Analog console strip", "assets/ada-alloy.png", "--alloy"),
+        ("chimera", "ADA CHIMERA", "Sound-design mutator", "assets/ada-chimera.png", "--chimera"),
         ("muse", "muse", "Free MIDI generator", "assets/ada-muse.png", "--muse"),
     ]
     tab_html = "".join(
@@ -139,6 +142,7 @@ def home():
         ("easywizard", "Easy Wizard", "Eighteen modules, six slots, and a drawable LFO on every one.", "easy-wizard.html"),
         ("dissolve", "ADA Dissolve", "Valve preamp, bucket-brigade echo, spring tank and opto tremolo.", "dissolve.html"),
         ("alloy", "ADA ALLOY", "Six console modules that make a track denser and finished, not louder.", "alloy.html"),
+        ("chimera", "ADA CHIMERA", "Self-modulation, a melting spectrum and eight resonating strings.", "chimera.html"),
         ("muse", "muse", "Chords, bass and melody written by mood, played live through your synth. Free.", "muse.html"),
     ]
     panel_html = "".join(f"""
@@ -165,6 +169,10 @@ def home():
          "The finishing stage of a big analog desk",
          "Preamp, glue compressor, saturator, stereo dimension, air band and a small room, in any order. One MAGNITUDE knob scales the whole strip, and GAIN MATCH keeps the level honest.",
          "VST3 and AU", "39 presets"),
+        ("chimera", "ADA CHIMERA", "assets/ada-chimera.png", "--chimera", "chimera.html", "assets/ui-chimera.jpg", 2000, 1000,
+         "Three engines that turn any sound into something else",
+         "The signal modulates itself, its spectrum drips and freezes, and eight tuned strings ring with it. Run the engines in series or in parallel. 500 presets, from growling bass to frozen drones and wrecked drums.",
+         "VST3 and AU", "500 presets"),
         ("muse", "muse", "assets/ada-muse.png", "--muse", "muse.html", "assets/ui-muse.jpg", 1232, 766,
          "A free MIDI generator that writes by mood",
          "Pick one of eighteen moods and muse writes a chord progression, a bass line and a melody, and plays them live through any synth in your DAW. Keep the part you like and roll the other, edit notes in the piano roll, drag the MIDI out.",
@@ -212,7 +220,7 @@ def home():
     <div class="wrap">
       <div class="section__head">
         <h2 class="h-l">The plug-ins</h2>
-        <p class="lede">Three instruments for sound and one free tool for writing. Every download is the full version: play the paid ones for an hour, then decide.</p>
+        <p class="lede">Four instruments for sound and one free tool for writing. Every download is the full version: play the paid ones for an hour, then decide.</p>
       </div>
       {row_html}
     </div>
@@ -264,7 +272,7 @@ def home():
 </main>
 {footer()}"""
     write("index.html", head("Anima Digital Audio — independent audio plug-ins",
-                             "Easy Wizard, ADA Dissolve, ADA ALLOY and the free MIDI generator muse: VST3 and AU plug-ins for Windows and macOS. Free 60-minute trial, no account, no iLok.") + body)
+                             "Easy Wizard, ADA Dissolve, ADA ALLOY, ADA CHIMERA and the free MIDI generator muse: VST3 and AU plug-ins for Windows and macOS. Free 60-minute trial, no account, no iLok.") + body)
 
 
 # =====================================================================
@@ -292,7 +300,8 @@ def product_page(p):
     others = [x for x in PRODUCTS if x[0] != key]
     other_lines = {"easywizard": "Six-slot multi-effect with a drawable LFO on every module.",
                    "dissolve": "Valve, bucket-brigade echo, spring tank and opto tremolo.",
-                   "alloy": "Six-module analog console strip for glue, colour and space."}
+                   "alloy": "Six-module analog console strip for glue, colour and space.",
+                   "chimera": "Self-mod, spectral melt and a tank of eight resonating strings."}
     others_html = "".join(f'<a class="other" href="{h}" style="--c: var({v})"><img src="{i}" alt="" width="56" height="56"><div><b>{n}</b><span>{other_lines[k]}</span></div></a>'
                           for k, n, h, i, v in others)
     uses = "".join(f'<div class="why__use"><h3 class="h-s">{a}</h3><p>{b}</p></div>' for a, b in p["uses"])
@@ -613,7 +622,8 @@ def free_page(p):
     others_html = "".join(f'<a class="other" href="{h}" style="--c: var({v})"><img src="{i}" alt="" width="56" height="56"><div><b>{n}</b><span>{ln}</span></div></a>'
                           for (k, n, h, i, v), ln in zip(PRODUCTS, ["Six-slot multi-effect with a drawable LFO on every module.",
                                                                      "Valve, bucket-brigade echo, spring tank and opto tremolo.",
-                                                                     "Six-module analog console strip for glue, colour and space."]))
+                                                                     "Six-module analog console strip for glue, colour and space.",
+                                                                     "Self-mod, spectral melt and a tank of eight resonating strings."]))
     uses = "".join(f'<div class="why__use"><h3 class="h-s">{a}</h3><p>{b}</p></div>' for a, b in p["uses"])
     feats = []
     for img, w, h, alt, title, sub, text, chips in p["features"]:
@@ -762,6 +772,63 @@ MUSE["mac"] = mac_guide("muse",
                         "Installing by hand instead? Copy <code>muse.vst3</code> to <code>/Library/Audio/Plug-Ins/VST3/</code> and <code>muse.component</code> to <code>/Library/Audio/Plug-Ins/Components/</code>, then run the command below in Terminal.")
 
 
+CH = "ADA CHIMERA, "
+CHIMERA = dict(
+    key="chimera", name="ADA CHIMERA", file="chimera.html", icon="assets/ada-chimera.png",
+    favicon="assets/favicon-chimera.png", touch="assets/apple-touch-icon-chimera.png", og="assets/covers/ada-chimera-cover-wide.jpg",
+    page_title="ADA CHIMERA — experimental sound-design effect | Anima Digital Audio",
+    desc="ADA CHIMERA: audio-rate self-modulation, a melting and freezing spectrum and eight Karplus-Strong strings in one sound-design effect. 500 presets. VST3 and AU for Windows and macOS. Free 60-minute trial.",
+    kind="Sound-design mutator", title_html="ADA CHIMERA", badge="500 presets",
+    lede="Three engines that do not exist on any console. The signal modulates itself, its spectrum melts down and freezes, and a tank of eight tuned strings rings with whatever you feed it.",
+    shot_html='<div class="frame"><img src="assets/ui-chimera.jpg" alt="ADA CHIMERA interface" width="2000" height="1000"></div>',
+    for_text=["Most effects make a sound bigger, wider or further away. ADA CHIMERA makes it into something else: a vocal that turns to metal, a drum loop that drips into a drone, a pad that hangs in the air after the note has stopped.",
+              "It stays playable while it does it. Every knob glides, feedback is held below the edge, and a safety limiter at the output catches anything the strings throw at it."],
+    uses=[("Bass and leads", "Growl, metallic splitting and FM bite on any synth."),
+          ("Drums and loops", "Wrecked, ringing and frozen versions of the same groove."),
+          ("Drones and pads", "Freeze a moment and let the strings sing over it."),
+          ("Film and games", "Horror textures, broken machines and alien voices.")],
+    inside_title="Features", inside_lede="Three engines and a master section on one panel. Every one of the thirteen controls does something you can hear.",
+    features=[
+        (F + "chimera-selfmod.jpg", 2000, 1000, CH + "Self-Mod engine highlighted", "The sound plays itself", "Self-Mod",
+         "The signal modulates itself at audio rate. MOD DEPTH goes from a growling colour to metallic splitting, MOD DELAY sets how far back in time the modulator listens (0.1 to 25 ms, smoothly interpolated), and FM / RING blends frequency modulation with ring modulation. Oversampled, so the top stays clean.",
+         ["Mod Depth, Mod Delay, FM / Ring", "0.1–25 ms modulator delay", "2× oversampled"]),
+        (F + "chimera-spectral.jpg", 2000, 1000, CH + "Spectral Melt engine highlighted", "A spectrum that drips and freezes", "Spectral Melt",
+         "The sound is taken apart into its frequencies. MELT lets them drip down and fade, PHASE CHAOS scatters the phases above 180 Hz while the lows stay solid, and FREEZE catches the current spectrum and holds it, then sets the balance between the live and the frozen sound.",
+         ["Melt, Phase Chaos, Freeze", "Low end stays coherent", "Smooth capture and release"]),
+        (F + "chimera-tank.jpg", 2000, 1000, CH + "Resonant Tank engine highlighted", "Eight strings that ring with you", "Resonant Tank",
+         "Eight tuned waveguide strings are excited by the incoming sound. TENSION sets their pitch, DECAY how long they ring, DAMPING moves them from dull wood to bright metal, and CROSS-FEED lets neighbouring strings drive each other. The strings stay in tune at every damping setting, and feedback is always held below runaway.",
+         ["Tension, Decay, Damping, Cross-Feed", "8 strings around one pitch", "Feedback always bounded"]),
+        (F + "chimera-master.jpg", 2000, 1000, CH + "Master section highlighted", "Serial or parallel, always safe", "Master",
+         "SERIAL runs the engines one after another, each feeding the next. PARALLEL gives all three the same input and sums them. DRY / WET is loudness-compensated, OUTPUT sets the level, and a DC blocker, a soft knee and a look-ahead limiter at −0.3 dBFS protect your speakers; the LIMITER lamp shows when it works.",
+         ["Serial / Parallel routing", "Loudness-matched Dry / Wet", "Safety limiter at −0.3 dBFS"]),
+        (F + "chimera-presets.jpg", 2000, 1000, "The ADA CHIMERA preset browser", "500 sounds, none of them alike", "Presets",
+         "Twenty categories of 25: Bass Growl, Sub Weight, Metal Hits, Drum Wreck, Dark Drones, Frozen, Meltdown, Phase Fog, Broken Machine, Bells, Tubes, Wire Strings, Vocal Mutant, Guitar Ruin, Dissonance, Horror Score, Subtle Color, Parallel, Ring Mod and Total Chaos. Every preset was measured and chosen so no two sound the same. Search by name, or step through them with the arrows.",
+         ["500 presets in 20 categories", "Search by name", "Step with the arrows"]),
+    ],
+    specs=[("Formats", "VST3 on Windows and macOS, Audio Unit on macOS"),
+           ("Windows", "Windows 10 or 11, 64-bit"),
+           ("macOS", "Universal Binary for Apple Silicon and Intel"),
+           ("Hosts", "Any 64-bit host that loads VST3 or Audio Units"),
+           ("Latency", "About 47 ms at 48 kHz for the spectral engine, reported to the host"),
+           ("Presets", "500 in 20 categories"),
+           ("Activation", "Inside the plug-in or with a license file, one computer, works offline"),
+           ("Trial", "Full version, 60 minutes of play, then bypass")],
+    trial_text="The trial is the complete plug-in with all three engines and every preset. Only the time sound runs through it counts. When the hour is used up, ADA CHIMERA bypasses itself, so your mix never goes silent.",
+    dl_win="VST3 · 64-bit · zip", dl_mac="VST3 and AU · Apple Silicon and Intel",
+    price_title="One license, all three engines",
+    included=["Self-Mod, Spectral Melt and Resonant Tank", "Serial and parallel routing, safety limiter", "500 presets in 20 categories",
+              "Activation inside the plug-in, no account or iLok", "One license activates one computer"],
+    act_lede="ADA CHIMERA activates inside the plug-in in a few seconds, then works offline.",
+    steps=[(a, b.replace("PRODUCT", "chimera")) for a, b in STEPS_INPLUGIN("ADA CHIMERA", ", or click TRIAL → BUY ADA CHIMERA in the plug-in")],
+)
+CHIMERA["mac"] = mac_guide("ADA CHIMERA",
+                           "ADA CHIMERA is distributed outside the Mac App Store, so macOS quarantines the download and may say the plug-in “is damaged” or “can't be verified”. The files are fine: the install script removes the quarantine flag.",
+                           'sudo xattr -rd com.apple.quarantine "/Library/Audio/Plug-Ins/VST3/ADA CHIMERA.vst3"\n'
+                           'sudo xattr -rd com.apple.quarantine "/Library/Audio/Plug-Ins/Components/ADA CHIMERA.component"\n'
+                           'killall -9 AudioComponentRegistrar',
+                           "Installing by hand instead? Copy <code>ADA CHIMERA.vst3</code> to <code>/Library/Audio/Plug-Ins/VST3/</code> and <code>ADA CHIMERA.component</code> to <code>/Library/Audio/Plug-Ins/Components/</code>, then run the command below in Terminal.")
+
+
 # =====================================================================
 # ACTIVATION + LEGAL
 # =====================================================================
@@ -801,7 +868,7 @@ def activate():
 </main>
 {footer()}"""
     write("activate.html", head("Activate your license — Anima Digital Audio",
-                                "Activate Easy Wizard, ADA Dissolve or ADA ALLOY: enter your license key and Hardware ID to get license.lic.",
+                                "Activate Easy Wizard, ADA Dissolve, ADA ALLOY or ADA CHIMERA: enter your license key and Hardware ID to get license.lic.",
                                 robots='\n  <meta name="robots" content="noindex">') + body)
 
 
@@ -824,10 +891,10 @@ MAIL = '<a data-email href="mailto:support@animadigitalaudio.com">support@animad
 CREEM = '<a href="https://www.creem.io" rel="noopener">creem.io</a>'
 
 TERMS = [
-    ("1. Who we are", [f'Easy Wizard, ADA Dissolve and ADA ALLOY (each “the Software”) are audio plug-ins made and sold under the brand Anima Digital Audio by <span data-legal-name>Anima Digital Audio</span> (“we”, “us”). You can reach us at {MAIL}.']),
+    ("1. Who we are", [f'Easy Wizard, ADA Dissolve, ADA ALLOY and ADA CHIMERA (each “the Software”) are audio plug-ins made and sold under the brand Anima Digital Audio by <span data-legal-name>Anima Digital Audio</span> (“we”, “us”). You can reach us at {MAIL}.']),
     ("2. Ordering through Creem", [f"Our order process is conducted by our online reseller Creem ({CREEM}). Creem is the Merchant of Record for all our orders: payments, invoices, sales tax / VAT and refunds are processed by Creem under its terms for buyers, which you accept at checkout. For questions about the Software, activation and support, contact us directly."]),
-    ("3. Free trial", ["The Software can be used free of charge with all features for 60 minutes of playing time. Only the time during which audio actually runs through the Software is counted. When the trial time is used up, Easy Wizard stops producing sound, and ADA Dissolve and ADA ALLOY pass the audio through unprocessed (bypass), until the Software is activated with a license."]),
-    ("4. License", ["When you buy the Software you receive a personal, non-exclusive, non-transferable license to install and use it. <strong>One license activates the Software on one computer</strong>: the license file is made for the computer whose Hardware ID is used for the activation. An Easy Wizard license unlocks Easy Wizard on that computer; an ADA Dissolve license unlocks ADA Dissolve; an ADA ALLOY license unlocks ADA ALLOY. If you replace your computer, write to us and we will move your license to the new one.",
+    ("3. Free trial", ["The Software can be used free of charge with all features for 60 minutes of playing time. Only the time during which audio actually runs through the Software is counted. When the trial time is used up, Easy Wizard stops producing sound, and ADA Dissolve, ADA ALLOY and ADA CHIMERA pass the audio through unprocessed (bypass), until the Software is activated with a license."]),
+    ("4. License", ["When you buy the Software you receive a personal, non-exclusive, non-transferable license to install and use it. <strong>One license activates the Software on one computer</strong>: the license file is made for the computer whose Hardware ID is used for the activation. An Easy Wizard license unlocks Easy Wizard on that computer; an ADA Dissolve license unlocks ADA Dissolve; an ADA ALLOY license unlocks ADA ALLOY; an ADA CHIMERA license unlocks ADA CHIMERA. If you replace your computer, write to us and we will move your license to the new one.",
                     "You may use the Software to create music and sound for any purpose, including commercial releases. Audio you create with the Software belongs to you and is royalty-free.",
                     "You may not: copy, share, sell, rent or publish the Software or your license file; give your license to anyone else; remove or bypass the license check; or decompile, reverse-engineer or modify the Software, except where the law expressly allows it.",
                     "The Software remains the property of Anima Digital Audio. We may end your license if you break these terms."]),
@@ -842,7 +909,7 @@ PRIVACY = [
     ("Who is responsible", [f"<span data-legal-name>Anima Digital Audio</span>. Contact: {MAIL}."]),
     ("Purchases", [f"Orders are processed by Creem ({CREEM}), our reseller and merchant of record. Creem collects your name, e-mail address, billing country and payment details to process the payment and taxes, under its own privacy policy. We receive your name, e-mail address, country and order details from Creem so we can deliver your license and support you. We never see your card details.", "Free downloads (muse) go through the same Creem checkout without any payment: Creem collects your e-mail address and sends you the download link, and we receive your e-mail address and country."]),
     ("Activation and support", ["To issue a license, the activation sends your license key, your Hardware ID (an anonymous code calculated from your computer that contains no personal data) and the name you enter to our activation server. The server checks the key with Creem, remembers which computer the key was activated on, and returns your license file. We keep this, your order details and our e-mail conversation to re-issue lost licenses and to provide support, for as long as you own the license or the law requires."]),
-    ("The plug-ins", ["Our plug-ins store their license file, trial information and your presets only on your own computer. ADA Dissolve and ADA ALLOY can activate from inside the plug-in, and only when you press ACTIVATE."]),
+    ("The plug-ins", ["Our plug-ins store their license file, trial information and your presets only on your own computer. ADA Dissolve, ADA ALLOY and ADA CHIMERA can activate from inside the plug-in, and only when you press ACTIVATE."]),
     ("This website", ['The site is hosted by GitHub Pages, which records technical access data such as IP addresses for security (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub Privacy Statement</a>). Fonts are loaded from Google Fonts (<a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>). The activation page talks to our activation server on Cloudflare. The checkout itself opens on Creem\'s website.']),
     ("Your rights", [f"You can ask us at any time which data we hold about you, and ask us to correct or delete it, by writing to {MAIL}. If you are in the EU/EEA or the UK you also have the right to complain to your data protection authority."]),
 ]
@@ -857,7 +924,7 @@ REFUND = [
 
 if __name__ == "__main__":
     home()
-    for p in (EW, DISSOLVE, ALLOY):
+    for p in (EW, DISSOLVE, ALLOY, CHIMERA):
         product_page(p)
     free_page(MUSE)
     activate()

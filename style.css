@@ -25,6 +25,7 @@
   --ew: #4fc8ff;
   --dissolve: #ff9a36;
   --alloy: #cf7584;
+  --chimera: #d9c26a;
   --vocal: #e8e8e2;
   --muse: #bea0ff;
 
@@ -44,6 +45,7 @@
 body.p-easywizard { --accent: var(--ew); }
 body.p-dissolve   { --accent: var(--dissolve); }
 body.p-alloy      { --accent: var(--alloy); }
+body.p-chimera    { --accent: var(--chimera); }
 body.p-muse       { --accent: var(--muse); }
 
 *, *::before, *::after { box-sizing: border-box; }
