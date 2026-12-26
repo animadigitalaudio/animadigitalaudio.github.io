@@ -44,6 +44,7 @@
 body.p-easywizard { --accent: var(--ew); }
 body.p-dissolve   { --accent: var(--dissolve); }
 body.p-alloy      { --accent: var(--alloy); }
+body.p-muse       { --accent: var(--muse); }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }

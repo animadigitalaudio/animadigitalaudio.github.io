@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Anima Digital Audio — independent audio plug-ins</title>
-  <meta name="description" content="Easy Wizard, ADA Dissolve and ADA ALLOY: VST3 and AU plug-ins for Windows and macOS. Free 60-minute trial, no account, no iLok.">
+  <meta name="description" content="Easy Wizard, ADA Dissolve, ADA ALLOY and the free MIDI generator muse: VST3 and AU plug-ins for Windows and macOS. Free 60-minute trial, no account, no iLok.">
   <meta name="theme-color" content="#1c1b1f">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Anima Digital Audio — independent audio plug-ins">
-  <meta property="og:description" content="Easy Wizard, ADA Dissolve and ADA ALLOY: VST3 and AU plug-ins for Windows and macOS. Free 60-minute trial, no account, no iLok.">
+  <meta property="og:description" content="Easy Wizard, ADA Dissolve, ADA ALLOY and the free MIDI generator muse: VST3 and AU plug-ins for Windows and macOS. Free 60-minute trial, no account, no iLok.">
   <meta property="og:image" content="https://animadigitalaudio.com/assets/covers/easy-wizard-cover-wide.jpg">
   <meta property="og:url" content="https://animadigitalaudio.com/">
   <meta name="twitter:card" content="summary_large_image">
@@ -27,7 +27,7 @@
     <a class="brand" href="index.html"><img src="assets/ada-studio.png" alt="" width="34" height="34"><span>Anima Digital Audio</span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav class="menu" id="menu" aria-label="Main">
-      <a class="plugin-link" href="easy-wizard.html" style="--c: var(--ew)"><i></i>Easy Wizard</a> <a class="plugin-link" href="dissolve.html" style="--c: var(--dissolve)"><i></i>ADA Dissolve</a> <a class="plugin-link" href="alloy.html" style="--c: var(--alloy)"><i></i>ADA ALLOY</a>
+      <a class="plugin-link" href="easy-wizard.html" style="--c: var(--ew)"><i></i>Easy Wizard</a> <a class="plugin-link" href="dissolve.html" style="--c: var(--dissolve)"><i></i>ADA Dissolve</a> <a class="plugin-link" href="alloy.html" style="--c: var(--alloy)"><i></i>ADA ALLOY</a> <a class="plugin-link" href="muse.html" style="--c: var(--muse)"><i></i>muse</a>
       <a href="activate.html">Activate</a>
       <a href="index.html#support">Support</a>
     </nav>
@@ -41,9 +41,9 @@
       <p class="lede home-hero__intro">Anima Digital Audio is a small independent studio making VST3 and AU plug-ins for Windows and macOS. Each one is a complete instrument for one job, comes with a free hour of play, and activates without an account or iLok.</p>
 
       <div class="lineup">
-        <div class="lineup__tabs" role="tablist" aria-label="Plug-ins"><button class="plate-tab" type="button" role="tab" data-key="easywizard" style="--c: var(--ew)" aria-controls="stage"><img src="assets/ada-easy-wizard.png" alt="" width="52" height="52"><span><b>Easy Wizard</b><small>Multi-effect</small></span></button><button class="plate-tab" type="button" role="tab" data-key="dissolve" style="--c: var(--dissolve)" aria-controls="stage"><img src="assets/ada-dissolve.png" alt="" width="52" height="52"><span><b>ADA Dissolve</b><small>Vintage hardware rack</small></span></button><button class="plate-tab" type="button" role="tab" data-key="alloy" style="--c: var(--alloy)" aria-controls="stage"><img src="assets/ada-alloy.png" alt="" width="52" height="52"><span><b>ADA ALLOY</b><small>Analog console strip</small></span></button></div>
+        <div class="lineup__tabs" role="tablist" aria-label="Plug-ins"><button class="plate-tab" type="button" role="tab" data-key="easywizard" style="--c: var(--ew)" aria-controls="stage"><img src="assets/ada-easy-wizard.png" alt="" width="52" height="52"><span><b>Easy Wizard</b><small>Multi-effect</small></span></button><button class="plate-tab" type="button" role="tab" data-key="dissolve" style="--c: var(--dissolve)" aria-controls="stage"><img src="assets/ada-dissolve.png" alt="" width="52" height="52"><span><b>ADA Dissolve</b><small>Vintage hardware rack</small></span></button><button class="plate-tab" type="button" role="tab" data-key="alloy" style="--c: var(--alloy)" aria-controls="stage"><img src="assets/ada-alloy.png" alt="" width="52" height="52"><span><b>ADA ALLOY</b><small>Analog console strip</small></span></button><button class="plate-tab" type="button" role="tab" data-key="muse" style="--c: var(--muse)" aria-controls="stage"><img src="assets/ada-muse.png" alt="" width="52" height="52"><span><b>muse</b><small>Free MIDI generator</small></span></button></div>
         <div class="stage" id="stage" role="tabpanel">
-          <div class="stage__frame"><img data-key="easywizard" src="assets/ui-fx.jpg" alt="Easy Wizard interface" width="1240" height="760"><img data-key="dissolve" src="assets/ui-dissolve.jpg" alt="ADA Dissolve interface" width="1100" height="720" loading="lazy"><img data-key="alloy" src="assets/ui-alloy.jpg" alt="ADA ALLOY interface" width="1600" height="800" loading="lazy"></div>
+          <div class="stage__frame"><img data-key="easywizard" src="assets/ui-fx.jpg" alt="Easy Wizard interface" width="1240" height="760"><img data-key="dissolve" src="assets/ui-dissolve.jpg" alt="ADA Dissolve interface" width="1100" height="720" loading="lazy"><img data-key="alloy" src="assets/ui-alloy.jpg" alt="ADA ALLOY interface" width="1600" height="800" loading="lazy"><img data-key="muse" src="assets/ui-muse.jpg" alt="muse interface" width="1232" height="766" loading="lazy"></div>
           
         <div class="stage__panel" data-of="easywizard" hidden>
           <div class="stage__bar">
@@ -72,6 +72,15 @@
             </div>
           </div>
         </div>
+        <div class="stage__panel" data-of="muse" hidden>
+          <div class="stage__bar">
+            <div><div class="stage__name">muse</div><p class="stage__line">Chords, bass and melody written by mood, played live through your synth. Free.</p></div>
+            <div class="actions">
+              <a class="btn btn--buy" data-checkout href="muse.html"><span data-label>Download free</span> </a>
+              <a class="btn btn--line" href="muse.html">Explore muse</a>
+            </div>
+          </div>
+        </div>
         </div>
       </div>
     </div>
@@ -81,7 +90,7 @@
     <div class="wrap">
       <div class="section__head">
         <h2 class="h-l">The plug-ins</h2>
-        <p class="lede">Three instruments, three different jobs. Every download is the full version: play it for an hour, then decide.</p>
+        <p class="lede">Three instruments for sound and one free tool for writing. Every download is the full version: play the paid ones for an hour, then decide.</p>
       </div>
       
     <article class="plugin-row" data-of="easywizard" style="--c: var(--ew)">
@@ -138,6 +147,24 @@
       </div>
       <a href="alloy.html" tabindex="-1" aria-hidden="true"><img class="shot" src="assets/ui-alloy.jpg" alt="" width="1600" height="800" loading="lazy"></a>
     </article>
+    <article class="plugin-row" data-of="muse" style="--c: var(--muse)">
+      <div class="plugin-row__text">
+        <div class="plugin-row__name"><img src="assets/ada-muse.png" alt="" width="56" height="56"><h3>muse</h3></div>
+        <p class="plugin-row__kind">A free MIDI generator that writes by mood</p>
+        <p class="muted measure">Pick one of eighteen moods and muse writes a chord progression, a bass line and a melody, and plays them live through any synth in your DAW. Keep the part you like and roll the other, edit notes in the piano roll, drag the MIDI out.</p>
+        <dl class="facts">
+          <dt>Formats</dt><dd>VST3, and AU MIDI FX for Logic, Windows and macOS</dd>
+          <dt>Inside</dt><dd>18 moods</dd>
+          <dt>Price</dt><dd>Free, no license key</dd>
+          
+        </dl>
+        <div class="actions" style="--accent: var(--muse)">
+          <a class="btn btn--buy" data-checkout href="muse.html"><span data-label>Download free</span></a>
+          <a class="btn btn--line" href="muse.html">More about muse</a>
+        </div>
+      </div>
+      <a href="muse.html" tabindex="-1" aria-hidden="true"><img class="shot" src="assets/ui-muse.jpg" alt="" width="1232" height="766" loading="lazy"></a>
+    </article>
     </div>
   </section>
 
@@ -151,10 +178,6 @@
         <div class="bench__item" style="--c: var(--vocal)">
           <img src="assets/ada-vocal-channel.png" alt="" width="72" height="72">
           <div><h3>A.D.A. Vocal Channel</h3><p>A fixed vocal channel with zero latency for recording: input, de-harsh and peak reduction, seven console faders from MAIN to MASTER, a lamp-lit VU meter and presets for different voices.</p><span class="bench__state">In development</span></div>
-        </div>
-        <div class="bench__item" style="--c: var(--muse)">
-          <img src="assets/ada-muse.png" alt="" width="72" height="72">
-          <div><h3>muse</h3><p>A MIDI generator that writes chord progressions and melodies by mood and genre and plays them live through your own synth. Lock the part you like and roll the other.</p><span class="bench__state">In development</span></div>
         </div>
       </div>
     </div>
@@ -205,7 +228,7 @@
         <a class="brand" href="index.html"><img src="assets/ada-studio.png" alt="" width="34" height="34" loading="lazy"><span style="color: var(--bone)">Anima Digital Audio</span></a>
         <p style="margin-top: 14px; max-width: 26em">Independent audio plug-ins for Windows and macOS. Try each one for an hour of play before you buy.</p>
       </div>
-      <div><h4>Plug-ins</h4><ul><li><a href="easy-wizard.html">Easy Wizard</a></li><li><a href="dissolve.html">ADA Dissolve</a></li><li><a href="alloy.html">ADA ALLOY</a></li></ul></div>
+      <div><h4>Plug-ins</h4><ul><li><a href="easy-wizard.html">Easy Wizard</a></li><li><a href="dissolve.html">ADA Dissolve</a></li><li><a href="alloy.html">ADA ALLOY</a></li><li><a href="muse.html">muse</a></li></ul></div>
       <div><h4>Help</h4><ul><li><a href="activate.html">Activate a license</a></li><li><a data-email href="mailto:support@animadigitalaudio.com">support@animadigitalaudio.com</a></li></ul></div>
       <div><h4>Legal</h4><ul><li><a href="terms.html">Terms</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="refund.html">Refunds</a></li></ul></div>
     </div>

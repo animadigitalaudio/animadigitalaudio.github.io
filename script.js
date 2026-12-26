@@ -1,7 +1,7 @@
 /* =====================================================================
    Anima Digital Audio — site behaviour
    EDIT THE SETTINGS BELOW: prices, checkout links and downloads live here only.
-   Pages: index.html (studio + line-up), easy-wizard.html, dissolve.html, alloy.html,
+   Pages: index.html (studio + line-up), easy-wizard.html, dissolve.html, alloy.html, muse.html (free),
    activate.html, terms / privacy / refund.html
    ===================================================================== */
 
@@ -40,6 +40,15 @@ const SITE = {
       oldPrice: "",
       downloadWindows: "downloads/ADA-ALLOY-1.0.0-Windows-Setup.exe",
       downloadMac: "downloads/ADA-ALLOY-1.0.0-macOS.zip"
+    },
+    // FREE: the download is Creem's free checkout (asks only for an e-mail, then shows the files).
+    // No files in downloads/ on purpose: nobody gets muse without leaving an e-mail.
+    muse: {
+      checkoutUrl: "https://www.creem.io/payment/prod_15inZo6uWUXjJ6K4cVYWmj",
+      price: "Free",
+      oldPrice: "",
+      downloadWindows: "",
+      downloadMac: ""
     }
   }
 };
@@ -127,7 +136,7 @@ document.documentElement.classList.remove("no-js");
 (function lineup () {
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".plate-tab"));
   if (!tabs.length) return;
-  var colours = { easywizard: "var(--ew)", dissolve: "var(--dissolve)", alloy: "var(--alloy)" };
+  var colours = { easywizard: "var(--ew)", dissolve: "var(--dissolve)", alloy: "var(--alloy)", muse: "var(--muse)" };
   function select (tab, focus) {
     var key = tab.getAttribute("data-key");
     tabs.forEach(function (t) {

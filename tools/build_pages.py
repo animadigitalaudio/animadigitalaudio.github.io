@@ -14,6 +14,12 @@ PRODUCTS = [
     ("alloy", "ADA ALLOY", "alloy.html", "assets/ada-alloy.png", "--alloy"),
 ]
 
+# free plug-ins: in the menu and footer, never on the activation page
+FREE = [
+    ("muse", "muse", "muse.html", "assets/ada-muse.png", "--muse"),
+]
+NAV = PRODUCTS + FREE
+
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
          '  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
          '  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">')
@@ -47,7 +53,7 @@ def head(title, desc, favicon="assets/favicon-studio.png", touch="assets/apple-t
 
 def header(current=""):
     links = []
-    for key, name, href, _, var in PRODUCTS:
+    for key, name, href, _, var in NAV:
         cur = ' aria-current="page"' if current == key else ""
         links.append(f'<a class="plugin-link" href="{href}" style="--c: var({var})"{cur}><i></i>{name}</a>')
     act = ' aria-current="page"' if current == "activate" else ""
@@ -67,7 +73,7 @@ def header(current=""):
 
 
 def footer():
-    plugs = "".join(f'<li><a href="{h}">{n}</a></li>' for _, n, h, _, _ in PRODUCTS)
+    plugs = "".join(f'<li><a href="{h}">{n}</a></li>' for _, n, h, _, _ in NAV)
     return f"""<footer class="foot">
   <div class="wrap">
     <div class="foot__grid">
@@ -117,11 +123,13 @@ def home():
     stage_imgs = (
         '<img data-key="easywizard" src="assets/ui-fx.jpg" alt="Easy Wizard interface" width="1240" height="760">'
         '<img data-key="dissolve" src="assets/ui-dissolve.jpg" alt="ADA Dissolve interface" width="1100" height="720" loading="lazy">'
-        '<img data-key="alloy" src="assets/ui-alloy.jpg" alt="ADA ALLOY interface" width="1600" height="800" loading="lazy">')
+        '<img data-key="alloy" src="assets/ui-alloy.jpg" alt="ADA ALLOY interface" width="1600" height="800" loading="lazy">'
+        '<img data-key="muse" src="assets/ui-muse.jpg" alt="muse interface" width="1232" height="766" loading="lazy">')
     tabs = [
         ("easywizard", "Easy Wizard", "Multi-effect", "assets/ada-easy-wizard.png", "--ew"),
         ("dissolve", "ADA Dissolve", "Vintage hardware rack", "assets/ada-dissolve.png", "--dissolve"),
         ("alloy", "ADA ALLOY", "Analog console strip", "assets/ada-alloy.png", "--alloy"),
+        ("muse", "muse", "Free MIDI generator", "assets/ada-muse.png", "--muse"),
     ]
     tab_html = "".join(
         f'<button class="plate-tab" type="button" role="tab" data-key="{k}" style="--c: var({v})" aria-controls="stage">'
@@ -131,13 +139,14 @@ def home():
         ("easywizard", "Easy Wizard", "Eighteen modules, six slots, and a drawable LFO on every one.", "easy-wizard.html"),
         ("dissolve", "ADA Dissolve", "Valve preamp, bucket-brigade echo, spring tank and opto tremolo.", "dissolve.html"),
         ("alloy", "ADA ALLOY", "Six console modules that make a track denser and finished, not louder.", "alloy.html"),
+        ("muse", "muse", "Chords, bass and melody written by mood, played live through your synth. Free.", "muse.html"),
     ]
     panel_html = "".join(f"""
         <div class="stage__panel" data-of="{k}" hidden>
           <div class="stage__bar">
             <div><div class="stage__name">{n}</div><p class="stage__line">{line}</p></div>
             <div class="actions">
-              <a class="btn btn--buy" data-checkout href="{href}"><span data-label>Buy</span> <span class="price-tag" data-price></span></a>
+              <a class="btn btn--buy" data-checkout href="{href}"><span data-label>{'Download free' if k == 'muse' else 'Buy'}</span> {'' if k == 'muse' else '<span class="price-tag" data-price></span>'}</a>
               <a class="btn btn--line" href="{href}">Explore {n}</a>
             </div>
           </div>
@@ -156,6 +165,10 @@ def home():
          "The finishing stage of a big analog desk",
          "Preamp, glue compressor, saturator, stereo dimension, air band and a small room, in any order. One MAGNITUDE knob scales the whole strip, and GAIN MATCH keeps the level honest.",
          "VST3 and AU", "39 presets"),
+        ("muse", "muse", "assets/ada-muse.png", "--muse", "muse.html", "assets/ui-muse.jpg", 1232, 766,
+         "A free MIDI generator that writes by mood",
+         "Pick one of eighteen moods and muse writes a chord progression, a bass line and a melody, and plays them live through any synth in your DAW. Keep the part you like and roll the other, edit notes in the piano roll, drag the MIDI out.",
+         "VST3, and AU MIDI FX for Logic", "18 moods"),
     ]
     row_html = "".join(f"""
     <article class="plugin-row" data-of="{k}" style="--c: var({v})">
@@ -166,11 +179,11 @@ def home():
         <dl class="facts">
           <dt>Formats</dt><dd>{fmt}, Windows and macOS</dd>
           <dt>Inside</dt><dd>{inside}</dd>
-          <dt>Trial</dt><dd>60 minutes of play, full version</dd>
-          <dt>Price</dt><dd><span data-price></span> <span class="muted" data-price-old></span></dd>
+          {'<dt>Price</dt><dd>Free, no license key</dd>' if k == 'muse' else '<dt>Trial</dt><dd>60 minutes of play, full version</dd>'}
+          {'' if k == 'muse' else '<dt>Price</dt><dd><span data-price></span> <span class="muted" data-price-old></span></dd>'}
         </dl>
         <div class="actions" style="--accent: var({v})">
-          <a class="btn btn--buy" data-checkout href="{href}"><span data-label>Buy</span></a>
+          <a class="btn btn--buy" data-checkout href="{href}"><span data-label>{'Download free' if k == 'muse' else 'Buy'}</span></a>
           <a class="btn btn--line" href="{href}">More about {n}</a>
         </div>
       </div>
@@ -199,7 +212,7 @@ def home():
     <div class="wrap">
       <div class="section__head">
         <h2 class="h-l">The plug-ins</h2>
-        <p class="lede">Three instruments, three different jobs. Every download is the full version: play it for an hour, then decide.</p>
+        <p class="lede">Three instruments for sound and one free tool for writing. Every download is the full version: play the paid ones for an hour, then decide.</p>
       </div>
       {row_html}
     </div>
@@ -215,10 +228,6 @@ def home():
         <div class="bench__item" style="--c: var(--vocal)">
           <img src="assets/ada-vocal-channel.png" alt="" width="72" height="72">
           <div><h3>A.D.A. Vocal Channel</h3><p>A fixed vocal channel with zero latency for recording: input, de-harsh and peak reduction, seven console faders from MAIN to MASTER, a lamp-lit VU meter and presets for different voices.</p><span class="bench__state">In development</span></div>
-        </div>
-        <div class="bench__item" style="--c: var(--muse)">
-          <img src="assets/ada-muse.png" alt="" width="72" height="72">
-          <div><h3>muse</h3><p>A MIDI generator that writes chord progressions and melodies by mood and genre and plays them live through your own synth. Lock the part you like and roll the other.</p><span class="bench__state">In development</span></div>
         </div>
       </div>
     </div>
@@ -255,7 +264,7 @@ def home():
 </main>
 {footer()}"""
     write("index.html", head("Anima Digital Audio — independent audio plug-ins",
-                             "Easy Wizard, ADA Dissolve and ADA ALLOY: VST3 and AU plug-ins for Windows and macOS. Free 60-minute trial, no account, no iLok.") + body)
+                             "Easy Wizard, ADA Dissolve, ADA ALLOY and the free MIDI generator muse: VST3 and AU plug-ins for Windows and macOS. Free 60-minute trial, no account, no iLok.") + body)
 
 
 # =====================================================================
@@ -598,6 +607,161 @@ ALLOY["mac"] = mac_guide("ADA ALLOY",
                          "Installing by hand instead? Copy <code>ADA ALLOY.vst3</code> to <code>/Library/Audio/Plug-Ins/VST3/</code> and <code>ADA ALLOY.component</code> to <code>/Library/Audio/Plug-Ins/Components/</code>, then run the command below in Terminal.")
 
 
+def free_page(p):
+    """Page of a free plug-in: the download goes through Creem's free checkout, which asks for an e-mail."""
+    key, name = p["key"], p["name"]
+    others_html = "".join(f'<a class="other" href="{h}" style="--c: var({v})"><img src="{i}" alt="" width="56" height="56"><div><b>{n}</b><span>{ln}</span></div></a>'
+                          for (k, n, h, i, v), ln in zip(PRODUCTS, ["Six-slot multi-effect with a drawable LFO on every module.",
+                                                                     "Valve, bucket-brigade echo, spring tank and opto tremolo.",
+                                                                     "Six-module analog console strip for glue, colour and space."]))
+    uses = "".join(f'<div class="why__use"><h3 class="h-s">{a}</h3><p>{b}</p></div>' for a, b in p["uses"])
+    feats = []
+    for img, w, h, alt, title, sub, text, chips in p["features"]:
+        if img and not w:
+            from PIL import Image as _I
+            w, h = _I.open(os.path.join(ROOT, img)).size
+        chip_html = ("<ul class=\"chips\">" + "".join(f"<li>{c}</li>" for c in chips) + "</ul>") if chips else ""
+        pic = (f'<figure class="feat__pic"><img src="{img}" alt="{E(alt)}" width="{w}" height="{h}" loading="lazy" decoding="async"></figure>') if img else ""
+        feats.append(f"""
+      <article class="feat{' feat--text' if not img else ''}">
+        {pic}
+        <div class="feat__text">
+          <p class="feat__sub">{sub}</p>
+          <h3 class="feat__title">{title}</h3>
+          <p class="feat__body">{text}</p>
+          {chip_html}
+        </div>
+      </article>""")
+    specs = "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in p["specs"])
+    included = "".join(f"<li>{x}</li>" for x in p["included"])
+    steps = "".join(f"<li><h3>{a}</h3><p>{b}</p></li>" for a, b in p["steps"])
+    body = f"""<body class="p-{key}" data-product="{key}">
+{header(key)}
+<main id="main">
+  <section class="pd-hero">
+    <div class="wrap pd-hero__in">
+      <img class="pd-hero__plate" src="{p['icon']}" alt="" width="72" height="72">
+      <p class="pd-hero__kind">{p['kind']}</p>
+      <h1 class="pd-hero__name">{p['title_html']}</h1>
+      <p class="pd-hero__lede">{p['lede']}</p>
+      <div class="pd-hero__cta">
+        <a class="btn btn--buy btn--big" data-checkout href="#download"><span data-label>Download free</span></a>
+        <a class="btn btn--line btn--big" href="#features">See what it does</a>
+      </div>
+      <ul class="badges"><li>Free</li><li>No license key</li><li>{p['badge']}</li></ul>
+    </div>
+    <div class="wrap pd-hero__shot">{p['shot_html']}</div>
+  </section>
+
+  <section class="section why">
+    <div class="wrap">
+      <h2 class="why__title">Why {name}?</h2>
+      {''.join('<p class="why__text">' + x + '</p>' for x in p['for_text'])}
+      <div class="why__uses">{uses}</div>
+    </div>
+  </section>
+
+  <section class="section feats" id="features">
+    <div class="wrap">
+      <div class="feats__head"><h2 class="h-l">{p['inside_title']}</h2><p class="lede">{p['inside_lede']}</p></div>
+      {''.join(feats)}
+    </div>
+  </section>
+
+  <section class="section" id="specs">
+    <div class="wrap specs">
+      <h2 class="h-l">Specs</h2>
+      <dl class="specs__list">{specs}</dl>
+    </div>
+  </section>
+
+  <section class="section buy" id="download">
+    <div class="wrap buy__in">
+      <img src="{p['icon']}" alt="" width="64" height="64">
+      <h2 class="h-m">{p['price_title']}</h2>
+      <div class="price"><span class="price__now">Free</span></div>
+      <p class="price__note">{p['dl_note']}</p>
+      <ul class="included">{included}</ul>
+      <a class="btn btn--buy btn--big" data-checkout href="#"><span data-label>Download {name}</span></a>
+      <p class="fineprint">The download opens on Creem, our reseller. Enter your e-mail, no card and no payment, and the download link appears at once and arrives by e-mail.</p>
+    </div>
+  </section>
+
+  <section class="section" id="install">
+    <div class="wrap">
+      <div class="section__head"><h2 class="h-l">Installing and connecting</h2><p class="lede">{p['act_lede']}</p></div>
+      <ol class="steps">{steps}</ol>
+      <div id="mac">{p['mac']}</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head"><h2 class="h-m">Also from Anima Digital Audio</h2></div>
+      <div class="others">{others_html}</div>
+    </div>
+  </section>
+
+  {support_section("Installation, connecting muse to your synth or anything else: write to us and we answer by e-mail, usually within a day.")}
+</main>
+{footer()}"""
+    write(p["file"], head(p["page_title"], p["desc"], favicon=p["favicon"], touch=p["touch"],
+                          og_image="https://animadigitalaudio.com/" + p["og"], url="https://animadigitalaudio.com/" + p["file"]) + body)
+
+
+MUSE = dict(
+    key="muse", name="muse", file="muse.html", icon="assets/ada-muse.png",
+    favicon="assets/ada-muse.png", touch="assets/ada-muse.png", og="assets/covers/muse-cover-wide.jpg",
+    page_title="muse — free MIDI generator by mood | Anima Digital Audio",
+    desc="muse: a free MIDI generator. Pick a mood and it writes chords, bass and a melody and plays them live through your synth. VST3 for Windows and macOS, AU MIDI FX for Logic.",
+    kind="Free MIDI generator", title_html="muse", badge="18 moods",
+    lede="Pick a mood and muse writes a chord progression, a bass line and a melody, then plays them live through any synth in your DAW. Keep what you like, roll the rest.",
+    shot_html='<div class="frame"><img src="assets/ui-muse.jpg" alt="muse interface" width="1232" height="766"></div>',
+    for_text=["A blank piano roll is the slowest part of a track. muse gives you a start that already has a feeling: dark, tender, tense, euphoric, eerie or one of thirteen others.",
+              "It doesn't pull loops from a library. Every press of New writes a new idea from the mood itself: its intervals, its rhythm, its register and its harmony. You hear it right away through your own sound."],
+    uses=[("Starting a track", "A progression and a hook in seconds, already in a mood."),
+          ("Beat makers", "Melodies and 808 lines to flip, chop and resample."),
+          ("Songwriters", "Chord ideas to sing over, with the bass already under them."),
+          ("Getting unstuck", "Mutate an idea a little instead of starting over.")],
+    inside_title="Features", inside_lede="What's on the panel.",
+    features=[
+        ("", 0, 0, "", "Eighteen moods, not genres", "Moods",
+         "Dark, Sad, Menacing, Aggressive, Dreamy, Sensual, Chill, Uplifting, Mysterious, Wonder, Nostalgic, Tender, Euphoric, Tense, Eerie, Epic, Bittersweet and Ethereal. Each one has its own harmony, interval palette, rhythm, register and phrase shape, built from research on how music carries emotion. Within a mood every idea still lands somewhere new.",
+         ["18 moods", "Own harmony and rhythm per mood", "A new idea on every press"]),
+        ("assets/feat/muse-prog.jpg", 0, 0, "The progression panel with four chord cards", "Click a chord to hear it", "Progression",
+         "The chords sit on cards in the order they play. Click a card to hear it and select it; its bars light up in the piano roll. Click it again to change the chord, its length or its extension. Lock the chords and roll only the melody, or the other way round.",
+         ["Click to audition", "Edit chord, length and colour", "Lock chords or melody"]),
+        ("assets/feat/muse-melody.jpg", 0, 0, "The piano roll with melody, chords and the keyboard", "Edit it like your DAW", "Piano roll",
+         "The melody, the chords and the bass in one view, each in its own colour, with the scale on the keyboard. Select, draw and erase notes, snap to the scale, and zoom with the mouse wheel. Set the lowest and highest note the melody may use.",
+         ["Select, pencil, eraser", "Scale snap and range", "Wheel zoom"]),
+        ("assets/feat/muse-bottom.jpg", 0, 0, "Generate, sound and drag-to-DAW panels", "From idea to clip", "Generate and export",
+         "New writes everything, Chords and Melody write one part, Mutate changes the current idea by 10, 25 or 50 %. Richness, Density, Swing and Humanize shape how it plays. Drag chords, bass, melody or all of them into your DAW as MIDI clips, or let muse play live: it follows your transport and plays only while the DAW runs.",
+         ["New, Mutate, undo / redo", "Richness, Density, Swing, Humanize", "Drag MIDI to your DAW"]),
+    ],
+    specs=[("Formats", "VST3 on Windows and macOS (instrument with MIDI out), Audio Unit MIDI FX on macOS"),
+           ("Output", "Chords and bass on MIDI channel 1, melody on channel 2"),
+           ("Windows", "Windows 10 or 11, 64-bit"),
+           ("macOS", "macOS 10.15 or newer, Universal Binary for Apple Silicon and Intel"),
+           ("Hosts", "FL Studio, Ableton Live, Logic Pro, Reaper, Bitwig, Cubase, Studio One and other hosts with MIDI routing"),
+           ("Price", "Free: no license key, no activation, no trial")],
+    price_title="muse is free",
+    dl_note="Windows installer, macOS package and a README with the setup for each DAW.",
+    included=["muse VST3 for Windows and macOS", "AU MIDI FX for Logic Pro", "18 moods, piano roll, chord editor",
+              "Drag MIDI to your DAW", "No license key, no account, no time limit"],
+    act_lede="muse makes no sound itself: it sends notes to a synth. Here is how to connect it.",
+    steps=[("Install", "Windows: run the installer. Mac: unzip and double-click <strong>Install muse.command</strong> (see below)."),
+           ("FL Studio", "Add muse to the Channel Rack, set its <strong>Output port</strong> in the wrapper settings, and give your synth the same <strong>Input port</strong>."),
+           ("Ableton, Reaper, Bitwig, Cubase", "Put muse on a MIDI track and route that track's MIDI output to the track with your synth."),
+           ("Logic Pro", "Insert muse in the <strong>MIDI FX</strong> slot of a software instrument track. Press Play.")],
+)
+MUSE["mac"] = mac_guide("muse",
+                        "muse is distributed outside the Mac App Store, so macOS quarantines the download and may say the plug-in “is damaged” or “can't be verified”. The files are fine: the install script removes the quarantine flag.",
+                        'sudo xattr -rd com.apple.quarantine "/Library/Audio/Plug-Ins/VST3/muse.vst3"\n'
+                        'sudo xattr -rd com.apple.quarantine "/Library/Audio/Plug-Ins/Components/muse.component"\n'
+                        'killall -9 AudioComponentRegistrar',
+                        "Installing by hand instead? Copy <code>muse.vst3</code> to <code>/Library/Audio/Plug-Ins/VST3/</code> and <code>muse.component</code> to <code>/Library/Audio/Plug-Ins/Components/</code>, then run the command below in Terminal.")
+
+
 # =====================================================================
 # ACTIVATION + LEGAL
 # =====================================================================
@@ -676,7 +840,7 @@ TERMS = [
 PRIVACY = [
     ("Summary", ["We collect as little as possible. The plug-ins contain no telemetry or analytics and only connect to the internet when you press ACTIVATE. This website uses no tracking or advertising cookies."]),
     ("Who is responsible", [f"<span data-legal-name>Anima Digital Audio</span>. Contact: {MAIL}."]),
-    ("Purchases", [f"Orders are processed by Creem ({CREEM}), our reseller and merchant of record. Creem collects your name, e-mail address, billing country and payment details to process the payment and taxes, under its own privacy policy. We receive your name, e-mail address, country and order details from Creem so we can deliver your license and support you. We never see your card details."]),
+    ("Purchases", [f"Orders are processed by Creem ({CREEM}), our reseller and merchant of record. Creem collects your name, e-mail address, billing country and payment details to process the payment and taxes, under its own privacy policy. We receive your name, e-mail address, country and order details from Creem so we can deliver your license and support you. We never see your card details.", "Free downloads (muse) go through the same Creem checkout without any payment: Creem collects your e-mail address and sends you the download link, and we receive your e-mail address and country."]),
     ("Activation and support", ["To issue a license, the activation sends your license key, your Hardware ID (an anonymous code calculated from your computer that contains no personal data) and the name you enter to our activation server. The server checks the key with Creem, remembers which computer the key was activated on, and returns your license file. We keep this, your order details and our e-mail conversation to re-issue lost licenses and to provide support, for as long as you own the license or the law requires."]),
     ("The plug-ins", ["Our plug-ins store their license file, trial information and your presets only on your own computer. ADA Dissolve and ADA ALLOY can activate from inside the plug-in, and only when you press ACTIVATE."]),
     ("This website", ['The site is hosted by GitHub Pages, which records technical access data such as IP addresses for security (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub Privacy Statement</a>). Fonts are loaded from Google Fonts (<a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>). The activation page talks to our activation server on Cloudflare. The checkout itself opens on Creem\'s website.']),
@@ -695,6 +859,7 @@ if __name__ == "__main__":
     home()
     for p in (EW, DISSOLVE, ALLOY):
         product_page(p)
+    free_page(MUSE)
     activate()
     legal("terms.html", "Terms and conditions", "20 November 2026", TERMS)
     legal("privacy.html", "Privacy policy", "20 November 2026", PRIVACY)
