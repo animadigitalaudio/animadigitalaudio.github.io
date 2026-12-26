@@ -13,6 +13,7 @@ PRODUCTS = [
     ("dissolve", "ADA Dissolve", "dissolve.html", "assets/ada-dissolve.png", "--dissolve"),
     ("alloy", "ADA ALLOY", "alloy.html", "assets/ada-alloy.png", "--alloy"),
     ("chimera", "ADA CHIMERA", "chimera.html", "assets/ada-chimera.png", "--chimera"),
+    ("resonance", "Resonance Hunter", "resonance-hunter.html", "assets/ada-resonance.png", "--resonance"),
 ]
 
 # free plug-ins: in the menu and footer, never on the activation page
@@ -126,12 +127,14 @@ def home():
         '<img data-key="dissolve" src="assets/ui-dissolve.jpg" alt="ADA Dissolve interface" width="1100" height="720" loading="lazy">'
         '<img data-key="alloy" src="assets/ui-alloy.jpg" alt="ADA ALLOY interface" width="1600" height="800" loading="lazy">'
         '<img data-key="chimera" src="assets/ui-chimera.jpg" alt="ADA CHIMERA interface" width="2000" height="1000" loading="lazy">'
+        '<img data-key="resonance" src="assets/ui-resonance.jpg" alt="Resonance Hunter interface" width="1900" height="1140" loading="lazy">'
         '<img data-key="muse" src="assets/ui-muse.jpg" alt="muse interface" width="1232" height="766" loading="lazy">')
     tabs = [
         ("easywizard", "Easy Wizard", "Multi-effect", "assets/ada-easy-wizard.png", "--ew"),
         ("dissolve", "ADA Dissolve", "Vintage hardware rack", "assets/ada-dissolve.png", "--dissolve"),
         ("alloy", "ADA ALLOY", "Analog console strip", "assets/ada-alloy.png", "--alloy"),
         ("chimera", "ADA CHIMERA", "Sound-design mutator", "assets/ada-chimera.png", "--chimera"),
+        ("resonance", "Resonance Hunter", "Resonance suppressor", "assets/ada-resonance.png", "--resonance"),
         ("muse", "muse", "Free MIDI generator", "assets/ada-muse.png", "--muse"),
     ]
     tab_html = "".join(
@@ -143,6 +146,7 @@ def home():
         ("dissolve", "ADA Dissolve", "Valve preamp, bucket-brigade echo, spring tank and opto tremolo.", "dissolve.html"),
         ("alloy", "ADA ALLOY", "Six console modules that make a track denser and finished, not louder.", "alloy.html"),
         ("chimera", "ADA CHIMERA", "Self-modulation, a melting spectrum and eight resonating strings.", "chimera.html"),
+        ("resonance", "Resonance Hunter", "Finds harsh, ringing frequencies as they appear and turns down only those.", "resonance-hunter.html"),
         ("muse", "muse", "Chords, bass and melody written by mood, played live through your synth. Free.", "muse.html"),
     ]
     panel_html = "".join(f"""
@@ -173,6 +177,10 @@ def home():
          "Three engines that turn any sound into something else",
          "The signal modulates itself, its spectrum drips and freezes, and eight tuned strings ring with it. Run the engines in series or in parallel. 500 presets, from growling bass to frozen drones and wrecked drums.",
          "VST3 and AU", "500 presets"),
+        ("resonance", "Resonance Hunter", "assets/ada-resonance.png", "--resonance", "resonance-hunter.html", "assets/ui-resonance.jpg", 1900, 1140,
+         "A spectral resonance suppressor for vocals, instruments and mixes",
+         "It watches the spectrum, marks the peaks that ring or bite, and pulls down only those, only while they sound. NATURAL protects the tone of a voice, Max Cut sets a limit, and auto gain keeps the comparison honest.",
+         "VST3 and AU", "44 presets by instrument"),
         ("muse", "muse", "assets/ada-muse.png", "--muse", "muse.html", "assets/ui-muse.jpg", 1232, 766,
          "A free MIDI generator that writes by mood",
          "Pick one of eighteen moods and muse writes a chord progression, a bass line and a melody, and plays them live through any synth in your DAW. Keep the part you like and roll the other, edit notes in the piano roll, drag the MIDI out.",
@@ -220,7 +228,7 @@ def home():
     <div class="wrap">
       <div class="section__head">
         <h2 class="h-l">The plug-ins</h2>
-        <p class="lede">Four instruments for sound and one free tool for writing. Every download is the full version: play the paid ones for an hour, then decide.</p>
+        <p class="lede">Five plug-ins for sound and one free tool for writing. Every download is the full version: play the paid ones for an hour, then decide.</p>
       </div>
       {row_html}
     </div>
@@ -272,7 +280,7 @@ def home():
 </main>
 {footer()}"""
     write("index.html", head("Anima Digital Audio — independent audio plug-ins",
-                             "Easy Wizard, ADA Dissolve, ADA ALLOY, ADA CHIMERA and the free MIDI generator muse: VST3 and AU plug-ins for Windows and macOS. Free 60-minute trial, no account, no iLok.") + body)
+                             "Easy Wizard, ADA Dissolve, ADA ALLOY, ADA CHIMERA, Resonance Hunter and the free MIDI generator muse: VST3 and AU plug-ins for Windows and macOS. Free 60-minute trial, no account, no iLok.") + body)
 
 
 # =====================================================================
@@ -301,7 +309,8 @@ def product_page(p):
     other_lines = {"easywizard": "Six-slot multi-effect with a drawable LFO on every module.",
                    "dissolve": "Valve, bucket-brigade echo, spring tank and opto tremolo.",
                    "alloy": "Six-module analog console strip for glue, colour and space.",
-                   "chimera": "Self-mod, spectral melt and a tank of eight resonating strings."}
+                   "chimera": "Self-mod, spectral melt and a tank of eight resonating strings.",
+                   "resonance": "Finds ringing, harsh frequencies and turns down only those."}
     others_html = "".join(f'<a class="other" href="{h}" style="--c: var({v})"><img src="{i}" alt="" width="56" height="56"><div><b>{n}</b><span>{other_lines[k]}</span></div></a>'
                           for k, n, h, i, v in others)
     uses = "".join(f'<div class="why__use"><h3 class="h-s">{a}</h3><p>{b}</p></div>' for a, b in p["uses"])
@@ -829,6 +838,67 @@ CHIMERA["mac"] = mac_guide("ADA CHIMERA",
                            "Installing by hand instead? Copy <code>ADA CHIMERA.vst3</code> to <code>/Library/Audio/Plug-Ins/VST3/</code> and <code>ADA CHIMERA.component</code> to <code>/Library/Audio/Plug-Ins/Components/</code>, then run the command below in Terminal.")
 
 
+RH = "Resonance Hunter, "
+RESONANCE = dict(
+    key="resonance", name="Resonance Hunter", file="resonance-hunter.html", icon="assets/ada-resonance.png",
+    favicon="assets/favicon-resonance.png", touch="assets/apple-touch-icon-resonance.png", og="assets/covers/resonance-hunter-cover-wide.jpg",
+    page_title="Resonance Hunter — spectral resonance suppressor | Anima Digital Audio",
+    desc="Resonance Hunter: finds ringing and harsh frequencies in real time and turns down only those. Mid/side, max cut, auto gain, sidechain, 44 presets. VST3 and AU for Windows and macOS. Free 60-minute trial.",
+    kind="Spectral resonance suppressor", title_html="Resonance Hunter", badge="44 presets",
+    lede="It listens to your track, finds the frequencies that ring, whistle or bite, and turns down only those, only while they sound. The rest of the signal passes untouched.",
+    shot_html='<div class="frame"><img src="assets/ui-resonance.jpg" alt="Resonance Hunter interface" width="1900" height="1140"></div>',
+    for_text=["A harsh vocal or a ringing snare is rarely wrong all the time. A static EQ cut fixes the bad moment and dulls everything else. Resonance Hunter follows the problem instead: when the peak appears it is pulled down, when it goes the cut goes with it.",
+              "You see what it does. Yellow is what comes in, green is what goes out, red is exactly the part that was removed. Press Δ and you hear that part alone."],
+    uses=[("Vocals", "Harsh notes, nose, sibilance and boxy rooms, without losing the voice."),
+          ("Drums", "Ringing kicks, snares and toms, metallic hats and cymbals."),
+          ("Bass and guitar", "Uneven notes, acoustic boom, fizz and honk."),
+          ("Mix bus", "A gentle, limited clean-up of the whole song.")],
+    inside_title="Features", inside_lede="One screen that shows the problem, and one big knob that sets how much of it goes.",
+    features=[
+        (F + "resonance-screen.jpg", 1900, 1140, RH + "analyser highlighted with resonance markers", "See the resonances, grab them", "The screen",
+         "The detector picks the peaks that matter and marks them with frequency and cut depth. Leave it alone and it works by itself. If you want a say, drag a marker down to cut it harder or up to leave that frequency alone, or click it for LISTEN, KEEP and CUT. You can place up to six points of your own.",
+         ["Automatic peak selection", "Drag markers to cut or keep", "Listen to a single frequency"]),
+        (F + "resonance-detector.jpg", 1900, 1140, RH + "detector and depth controls highlighted", "Cuts the ring, keeps the tone", "Detector and Depth",
+         "DEPTH sets the strength. SENSITIVITY and THRESHOLD decide what counts as a resonance, SHARPNESS goes from a wide soft dip to a pinpoint notch, and MAX CUT is a hard limit from −3 to −36 dB. With NATURAL on, the normal bumps of a voice or an instrument are only softened and real ringing is still cut.",
+         ["Natural mode for voices", "Max Cut from −3 to −36 dB", "Attack, Release, Tilt, Low and High Cut"]),
+        (F + "resonance-stereo.jpg", 1900, 1140, RH + "stereo controls highlighted", "Left and right, or mid and side", "Stereo",
+         "Work on left and right or on mid and side. LINK sets how much the channels share: at 100 % both are cut equally and the stereo image stays put, at 0 % each one is treated on its own, so a ring in the sides never touches the vocal in the middle.",
+         ["L/R or M/S", "Link from 0 to 100 %"]),
+        (F + "resonance-output.jpg", 1900, 1140, RH + "output controls highlighted", "An honest before and after", "Output",
+         "AUTO GAIN gives back the loudness lost by the cut, measured the way the ear hears it, so bypass compares the sound and not the volume. Mix blends in the dry signal in phase, TRIM sets the level. A and B hold two complete settings; both are saved with your project.",
+         ["Loudness-matched auto gain", "A | B compare, saved in the project", "Δ: hear only what was removed"]),
+        (None, 0, 0, "", "Make room for the vocal", "Sidechain",
+         "Switch KEY to EXT and Resonance Hunter looks for peaks in another track instead. Feed it the vocal and put it on the guitars or synths: it ducks only the frequencies the voice is using, only while the voice is there.",
+         ["External sidechain input", "Frequency by frequency"]),
+        (F + "resonance-presets.jpg", 1900, 1140, "The Resonance Hunter preset menu", "Start from the instrument", "Presets",
+         "Forty-four presets in ten folders: General, Vocal, Kick, Snare and Toms, Hats and Cymbals, Bass, Guitar, Keys and Synth, Mix, and Repair for whistles and room rings. Pick the one named after your problem and set DEPTH.",
+         ["44 presets in 10 folders", "Step with the arrows"]),
+    ],
+    specs=[("Formats", "VST3 on Windows and macOS, Audio Unit on macOS"),
+           ("Type", "Mono or stereo effect with an optional sidechain input"),
+           ("Windows", "Windows 10 or 11, 64-bit"),
+           ("macOS", "macOS 10.13 or newer, Universal Binary for Apple Silicon and Intel"),
+           ("Hosts", "Any 64-bit host that loads VST3 or Audio Units"),
+           ("Latency", "About 43 ms at 48 kHz, reported to the host"),
+           ("Presets", "44 in 10 folders"),
+           ("Activation", "Inside the plug-in or with a license file, one computer, works offline"),
+           ("Trial", "Full version, 60 minutes of play, then bypass")],
+    trial_text="The trial is the complete plug-in with every control and preset. Only the time sound runs through it counts. When the hour is used up, Resonance Hunter bypasses itself, so your mix never goes silent.",
+    dl_win="VST3 · 64-bit · installer", dl_mac="VST3 and AU · Apple Silicon and Intel",
+    price_title="One license, the full plug-in",
+    included=["Automatic detector with Natural mode and Max Cut", "Mid/side, stereo link and external sidechain", "44 presets by instrument",
+              "Activation inside the plug-in, no account or iLok", "One license activates one computer"],
+    act_lede="Resonance Hunter activates inside the plug-in in a few seconds, then works offline.",
+    steps=[(a, b.replace("PRODUCT", "resonance").replace("at the top of the plug-in", "at the bottom left of the plug-in")) for a, b in STEPS_INPLUGIN("Resonance Hunter", ", or click TRIAL → BUY RESONANCE HUNTER in the plug-in")],
+)
+RESONANCE["mac"] = mac_guide("Resonance Hunter",
+                             "Resonance Hunter is distributed outside the Mac App Store, so macOS quarantines the download and may say the plug-in “is damaged” or “can't be verified”. The files are fine: the install script removes the quarantine flag.",
+                             'sudo xattr -rd com.apple.quarantine "/Library/Audio/Plug-Ins/VST3/Resonance Hunter.vst3"\n'
+                             'sudo xattr -rd com.apple.quarantine "/Library/Audio/Plug-Ins/Components/Resonance Hunter.component"\n'
+                             'killall -9 AudioComponentRegistrar',
+                             "Installing by hand instead? Copy <code>Resonance Hunter.vst3</code> to <code>/Library/Audio/Plug-Ins/VST3/</code> and <code>Resonance Hunter.component</code> to <code>/Library/Audio/Plug-Ins/Components/</code>, then run the command below in Terminal.")
+
+
 # =====================================================================
 # ACTIVATION + LEGAL
 # =====================================================================
@@ -868,7 +938,7 @@ def activate():
 </main>
 {footer()}"""
     write("activate.html", head("Activate your license — Anima Digital Audio",
-                                "Activate Easy Wizard, ADA Dissolve, ADA ALLOY or ADA CHIMERA: enter your license key and Hardware ID to get license.lic.",
+                                "Activate Easy Wizard, ADA Dissolve, ADA ALLOY, ADA CHIMERA or Resonance Hunter: enter your license key and Hardware ID to get license.lic.",
                                 robots='\n  <meta name="robots" content="noindex">') + body)
 
 
@@ -891,10 +961,10 @@ MAIL = '<a data-email href="mailto:support@animadigitalaudio.com">support@animad
 CREEM = '<a href="https://www.creem.io" rel="noopener">creem.io</a>'
 
 TERMS = [
-    ("1. Who we are", [f'Easy Wizard, ADA Dissolve, ADA ALLOY and ADA CHIMERA (each “the Software”) are audio plug-ins made and sold under the brand Anima Digital Audio by <span data-legal-name>Anima Digital Audio</span> (“we”, “us”). You can reach us at {MAIL}.']),
+    ("1. Who we are", [f'Easy Wizard, ADA Dissolve, ADA ALLOY, ADA CHIMERA and Resonance Hunter (each “the Software”) are audio plug-ins made and sold under the brand Anima Digital Audio by <span data-legal-name>Anima Digital Audio</span> (“we”, “us”). You can reach us at {MAIL}.']),
     ("2. Ordering through Creem", [f"Our order process is conducted by our online reseller Creem ({CREEM}). Creem is the Merchant of Record for all our orders: payments, invoices, sales tax / VAT and refunds are processed by Creem under its terms for buyers, which you accept at checkout. For questions about the Software, activation and support, contact us directly."]),
-    ("3. Free trial", ["The Software can be used free of charge with all features for 60 minutes of playing time. Only the time during which audio actually runs through the Software is counted. When the trial time is used up, Easy Wizard stops producing sound, and ADA Dissolve, ADA ALLOY and ADA CHIMERA pass the audio through unprocessed (bypass), until the Software is activated with a license."]),
-    ("4. License", ["When you buy the Software you receive a personal, non-exclusive, non-transferable license to install and use it. <strong>One license activates the Software on one computer</strong>: the license file is made for the computer whose Hardware ID is used for the activation. An Easy Wizard license unlocks Easy Wizard on that computer; an ADA Dissolve license unlocks ADA Dissolve; an ADA ALLOY license unlocks ADA ALLOY; an ADA CHIMERA license unlocks ADA CHIMERA. If you replace your computer, write to us and we will move your license to the new one.",
+    ("3. Free trial", ["The Software can be used free of charge with all features for 60 minutes of playing time. Only the time during which audio actually runs through the Software is counted. When the trial time is used up, Easy Wizard stops producing sound, and ADA Dissolve, ADA ALLOY, ADA CHIMERA and Resonance Hunter pass the audio through unprocessed (bypass), until the Software is activated with a license."]),
+    ("4. License", ["When you buy the Software you receive a personal, non-exclusive, non-transferable license to install and use it. <strong>One license activates the Software on one computer</strong>: the license file is made for the computer whose Hardware ID is used for the activation. An Easy Wizard license unlocks Easy Wizard on that computer; an ADA Dissolve license unlocks ADA Dissolve; an ADA ALLOY license unlocks ADA ALLOY; an ADA CHIMERA license unlocks ADA CHIMERA; a Resonance Hunter license unlocks Resonance Hunter. If you replace your computer, write to us and we will move your license to the new one.",
                     "You may use the Software to create music and sound for any purpose, including commercial releases. Audio you create with the Software belongs to you and is royalty-free.",
                     "You may not: copy, share, sell, rent or publish the Software or your license file; give your license to anyone else; remove or bypass the license check; or decompile, reverse-engineer or modify the Software, except where the law expressly allows it.",
                     "The Software remains the property of Anima Digital Audio. We may end your license if you break these terms."]),
@@ -909,7 +979,7 @@ PRIVACY = [
     ("Who is responsible", [f"<span data-legal-name>Anima Digital Audio</span>. Contact: {MAIL}."]),
     ("Purchases", [f"Orders are processed by Creem ({CREEM}), our reseller and merchant of record. Creem collects your name, e-mail address, billing country and payment details to process the payment and taxes, under its own privacy policy. We receive your name, e-mail address, country and order details from Creem so we can deliver your license and support you. We never see your card details.", "Free downloads (muse) go through the same Creem checkout without any payment: Creem collects your e-mail address and sends you the download link, and we receive your e-mail address and country."]),
     ("Activation and support", ["To issue a license, the activation sends your license key, your Hardware ID (an anonymous code calculated from your computer that contains no personal data) and the name you enter to our activation server. The server checks the key with Creem, remembers which computer the key was activated on, and returns your license file. We keep this, your order details and our e-mail conversation to re-issue lost licenses and to provide support, for as long as you own the license or the law requires."]),
-    ("The plug-ins", ["Our plug-ins store their license file, trial information and your presets only on your own computer. ADA Dissolve, ADA ALLOY and ADA CHIMERA can activate from inside the plug-in, and only when you press ACTIVATE."]),
+    ("The plug-ins", ["Our plug-ins store their license file, trial information and your presets only on your own computer. ADA Dissolve, ADA ALLOY, ADA CHIMERA and Resonance Hunter can activate from inside the plug-in, and only when you press ACTIVATE."]),
     ("This website", ['The site is hosted by GitHub Pages, which records technical access data such as IP addresses for security (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub Privacy Statement</a>). Fonts are loaded from Google Fonts (<a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>). The activation page talks to our activation server on Cloudflare. The checkout itself opens on Creem\'s website.']),
     ("Your rights", [f"You can ask us at any time which data we hold about you, and ask us to correct or delete it, by writing to {MAIL}. If you are in the EU/EEA or the UK you also have the right to complain to your data protection authority."]),
 ]
@@ -924,10 +994,10 @@ REFUND = [
 
 if __name__ == "__main__":
     home()
-    for p in (EW, DISSOLVE, ALLOY, CHIMERA):
+    for p in (EW, DISSOLVE, ALLOY, CHIMERA, RESONANCE):
         product_page(p)
     free_page(MUSE)
     activate()
-    legal("terms.html", "Terms and conditions", "20 November 2026", TERMS)
-    legal("privacy.html", "Privacy policy", "20 November 2026", PRIVACY)
+    legal("terms.html", "Terms and conditions", "26 December 2026", TERMS)
+    legal("privacy.html", "Privacy policy", "26 December 2026", PRIVACY)
     legal("refund.html", "Refund policy", "20 November 2026", REFUND)

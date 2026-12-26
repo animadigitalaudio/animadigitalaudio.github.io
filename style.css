@@ -26,6 +26,7 @@
   --dissolve: #ff9a36;
   --alloy: #cf7584;
   --chimera: #d9c26a;
+  --resonance: #ed6732;
   --vocal: #e8e8e2;
   --muse: #bea0ff;
 
@@ -46,6 +47,7 @@ body.p-easywizard { --accent: var(--ew); }
 body.p-dissolve   { --accent: var(--dissolve); }
 body.p-alloy      { --accent: var(--alloy); }
 body.p-chimera    { --accent: var(--chimera); }
+body.p-resonance  { --accent: var(--resonance); }
 body.p-muse       { --accent: var(--muse); }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -110,15 +112,15 @@ code { font: 0.92em/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; bac
 .top__in { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 64px; }
 .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
 .brand img { width: 34px; height: 34px; border-radius: 8px; }
-.brand span { font-weight: 600; font-size: 16px; letter-spacing: -0.005em; }
-.menu { display: flex; align-items: center; gap: 4px; }
-.menu a { text-decoration: none; padding: 8px 12px; border-radius: 999px; color: var(--bone-2); font-size: 15.5px; }
+.brand span { white-space: nowrap; font-weight: 600; font-size: 16px; letter-spacing: -0.005em; }
+.menu { display: flex; align-items: center; gap: 0; }
+.menu a { text-decoration: none; padding: 8px 10px; border-radius: 999px; color: var(--bone-2); font-size: 15px; white-space: nowrap; }
 .menu a:hover, .menu a[aria-current="page"] { color: var(--bone); background: var(--ground-2); }
 .menu .plugin-link { display: inline-flex; align-items: center; gap: 8px; }
 .menu .plugin-link i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
 .menu-toggle { display: none; background: none; border: 1px solid var(--line); color: var(--bone); border-radius: 999px; min-height: 38px; padding: 0 14px; font: 500 15px var(--text); cursor: pointer; }
 
-@media (max-width: 860px) {
+@media (max-width: 1180px) {
   .menu-toggle { display: inline-flex; align-items: center; }
   .menu { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; gap: 0; padding: 8px var(--gutter) 16px; background: var(--ground); border-bottom: 1px solid var(--line); }
   .top.is-open .menu { display: flex; }
@@ -376,6 +378,8 @@ code { font: 0.92em/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; bac
 .pd-hero__plate { width: 72px; height: 72px; border-radius: 16px; box-shadow: 0 12px 30px -10px color-mix(in srgb, var(--accent) 60%, transparent); }
 .pd-hero__kind { margin: 22px 0 10px; color: var(--bone-2); font-size: 18px; }
 .pd-hero__name { font-family: var(--display); font-size: clamp(64px, 12vw, 168px); line-height: 0.86; color: var(--accent); }
+/* a nine-letter word has to fit a 320 px phone */
+.p-resonance .pd-hero__name { font-size: clamp(44px, 13.2vw, 150px); }
 .pd-hero__lede { margin: 28px auto 0; max-width: 36em; font-size: clamp(18px, 1.7vw, 21px); line-height: 1.55; color: var(--bone-2); }
 .pd-hero__cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 34px; }
 .badges { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
