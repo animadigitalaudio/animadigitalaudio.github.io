@@ -31,8 +31,8 @@ const SITE = {
       checkoutUrl: "https://www.creem.io/payment/prod_5SiVbdrITi9Vqr2mFnhYOk",
       price: "$24.99",
       oldPrice: "$39.99",
-      downloadWindows: "downloads/ADA-Dissolve-0.2.1-Windows-Setup.exe",
-      downloadMac: "downloads/ADA-Dissolve-0.2.1-macOS.zip"
+      downloadWindows: "downloads/ADA-Dissolve-1.0.0-Windows-Setup.exe",
+      downloadMac: "downloads/ADA-Dissolve-1.0.0-macOS.zip"
     },
     alloy: {
       checkoutUrl: "https://www.creem.io/payment/prod_6RmcYrAlz7F8Z1ict4s4ue",
